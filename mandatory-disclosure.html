@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mandatory Disclosure - SVM</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/en/0/01/Vidyabharti.png" />
+  <style>
+    .disclosure-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #fafbfc;
+      transition: all 0.3s ease;
+    }
+
+    .disclosure-item:hover {
+      border-color: var(--brand);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .disclosure-item h4 {
+      margin: 0 0 8px;
+      color: var(--brand);
+      font-size: 1.05rem;
+    }
+
+    .disclosure-item p {
+      margin: 6px 0;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .disclosure-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .disclosure-link,
+    .view-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: var(--brand);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .disclosure-link:hover,
+    .view-btn:hover {
+      background: #1a3a52;
+      transform: translateY(-2px);
+    }
+
+    .disclosure-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .modal-close:hover {
+      color: #000;
+    }
+
+    .modal-title {
+      color: var(--brand);
+      font-size: 1.3rem;
+      margin: 0 0 12px;
+      padding-right: 24px;
+    }
+
+    .modal-description {
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .modal-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #eee;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .modal-actions a {
+      flex: 1;
+      text-align: center;
+      padding: 10px 16px;
+      background: var(--brand);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .modal-actions a:hover {
+      background: #1a3a52;
+    }
+
+    /* Document Preview Styles */
+    .modal-document {
+      margin: 16px 0;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #f9fafb;
+    }
+
+    .modal-document img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .document-preview-frame {
+      width: 100%;
+      height: 400px;
+      border: none;
+    }
+
+    @media (max-width: 768px) {
+      .document-preview-frame {
+        height: 300px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .document-preview-frame {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="https://upload.wikimedia.org/wikipedia/en/0/01/Vidyabharti.png" alt="SVM logo">
+      <div>
+        <h1>Saraswati Vidya Mandir</h1>
+        <p class="tagline">Mandatory Disclosure</p>
+      </div>
+    </div>
+    <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="announcements.html">Announcements</a>
+                <a href="downloads.html">Downloads</a>
+                <div class="nav-dropdown">
+                    <a href="#">Our School</a>
+                    <div class="dropdown-menu">
+                        <a href="about-us.html" style="color:#FF8C42">About Us</a>
+                        <a href="contact.html" style="color:#FF8C42">Contact</a>
+                        <a href="staff.html" style="color:#FF8C42">Staff</a>
+                    </div>
+                </div>
+                <a href="booklist.html">Booklist</a>
+                <a href="admission.html">Admission</a>
+                <a href="fee.html">Fee Payment</a>
+                <a class="admin-link" href="admin.html">Admin Login</a>
+            </nav>
+            <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+    <div class="social-links">
+      <p align="right" style="color: #FF8C42;">Follow us on.</p>
+      <a href="https://www.facebook.com/@SvmSultanpur" title="facebook" target="_blank" rel="noopenr noreferrer"
+        aria-label="Facebook">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a6 6 0 0 0-6 6v3H7v4h2v8h4v-8h3l1-4h-4V8a2 2 0 0 1 2-2h3z"></path>
+        </svg>
+      </a>
+      <a href="https://www.youtube.com/@svmsultanpur1972" title="YouTube" target="_blank" aria-label="YouTube">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      </a>
+      <a href="https://www.instagram.com/slnsultanpur" title="instagram" target="_blank" rel="noopener noreferrer"
+        aria-label="Instagram">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/>
+          <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
+        </svg>
+      </a>
+      <a href="mailto:slnsultanpur@gmail.com" title="Mail" aria-label="Email">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="content">
+      <section class="card">
+        <h2 style="margin-top:0">Mandatory Disclosure</h2>
+        <p style="color:var(--muted);margin-bottom:20px">Important information and policies as per regulatory
+          requirements</p>
+
+        <div id="disclosureContainer" class="disclosure-empty">
+          <p style="font-size:1.1rem;margin:0">No disclosures available</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Disclosure View Modal -->
+  <div id="disclosureModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeDisclosureModal()">&times;</button>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-description" id="modalDescription"></p>
+      <div id="modalDocument" class="modal-document"></div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h5>Reach Us</h5>
+        <p>Saraswati Vidya Mandir<br>Gyankunj Vivekanand Nagar, Sultanpur (U.P)</p>
+      </div>
+      <div>
+        <h5>Important Links</h5>
+        <ul>
+          <li><a href="mandatory-disclosure.html">Mandatory Disclosure</a></li>
+          <li><a href="#">IT Policy</a></li>
+          <li><a href="#">CBSE</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p><a href="mailto:slnsultanpur@gmail.com">Mail Us</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script>
+    let allDisclosures = [];
+
+    function openDisclosureModal(disclosureId) {
+      const disclosure = allDisclosures.find(d => d.id === disclosureId);
+      if (!disclosure) return;
+
+      const modal = document.getElementById('disclosureModal');
+      document.getElementById('modalTitle').textContent = disclosure.title;
+      document.getElementById('modalDescription').textContent = disclosure.description || 'No description provided';
+
+      // Display document if available
+      const documentContainer = document.getElementById('modalDocument');
+      documentContainer.innerHTML = '';
+
+      if (disclosure.fileUrl) {
+        const fileExt = disclosure.fileName ? disclosure.fileName.split('.').pop().toLowerCase() : '';
+
+        // Image files - display directly
+        if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(fileExt)) {
+          const img = document.createElement('img');
+          img.src = disclosure.fileUrl;
+          img.alt = disclosure.title;
+          documentContainer.appendChild(img);
+        }
+        // PDF files - embed viewer
+        else if (fileExt === 'pdf') {
+          const iframe = document.createElement('iframe');
+          iframe.src = disclosure.fileUrl;
+          iframe.className = 'document-preview-frame';
+          iframe.title = disclosure.title;
+          documentContainer.appendChild(iframe);
+        }
+        // Other files - show download prompt
+        else {
+          const fileLink = document.createElement('div');
+          fileLink.style.cssText = 'padding:16px;text-align:center;background:#e8f4f8;border-radius:6px';
+          fileLink.innerHTML = `
+            <p style="margin:0 0 12px;color:#555">Document ready for download</p>
+            <a href="${disclosure.fileUrl}" target="_blank" download style="display:inline-block;padding:10px 20px;background:var(--brand);color:white;border-radius:4px;text-decoration:none;cursor:pointer">
+              Open Document
+            </a>
+          `;
+          documentContainer.appendChild(fileLink);
+        }
+      }
+
+      const createdDate = new Date(disclosure.createdAt).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      let metaHtml = `<strong>Published:</strong> ${createdDate}`;
+      if (disclosure.fileName) {
+        metaHtml += `<br><strong>File:</strong> ${disclosure.fileName}`;
+      }
+      document.getElementById('modalMeta').innerHTML = metaHtml;
+
+      let actionsHtml = '';
+      if (disclosure.fileUrl) {
+        actionsHtml += `<a href="${disclosure.fileUrl}" target="_blank" download>Download</a>`;
+      }
+      actionsHtml += '<a href="#" onclick="closeDisclosureModal(); return false;">Close</a>';
+      document.getElementById('modalActions').innerHTML = actionsHtml;
+
+      modal.classList.add('active');
+    }
+
+    function closeDisclosureModal() {
+      document.getElementById('disclosureModal').classList.remove('active');
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('disclosureModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeDisclosureModal();
+      }
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeDisclosureModal();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const disclosureContainer = document.getElementById('disclosureContainer');
+
+      async function loadDisclosures() {
+        try {
+          const res = await fetch('/api/mandatory-disclosures');
+          if (res.ok) {
+            allDisclosures = await res.json();
+            renderDisclosures(allDisclosures);
+          } else {
+            disclosureContainer.innerHTML = '<div class="disclosure-empty"><p>Failed to load disclosures</p></div>';
+          }
+        } catch (e) {
+          console.error('Failed to load disclosures', e);
+          disclosureContainer.innerHTML = '<div class="disclosure-empty"><p>Error loading disclosures</p></div>';
+        }
+      }
+
+      function renderDisclosures(disclosures) {
+        if (!disclosures || disclosures.length === 0) {
+          disclosureContainer.innerHTML = '<div class="disclosure-empty"><p style="font-size:1.1rem;margin:0">No disclosures available</p></div>';
+          return;
+        }
+
+        disclosureContainer.innerHTML = '';
+        for (const disclosure of disclosures) {
+          const item = document.createElement('div');
+          item.className = 'disclosure-item';
+
+          let content = `<h4>${disclosure.title}</h4>`;
+          if (disclosure.description) {
+            content += `<p>${disclosure.description}</p>`;
+          }
+
+          content += '<div class="disclosure-actions">';
+          content += `<button class="view-btn" onclick="openDisclosureModal('${disclosure.id}')">View Details</button>`;
+
+          if (disclosure.fileUrl) {
+            content += `<a href="${disclosure.fileUrl}" target="_blank" class="disclosure-link" download>Download</a>`;
+          }
+          content += '</div>';
+
+          item.innerHTML = content;
+          disclosureContainer.appendChild(item);
+        }
+      }
+
+      loadDisclosures();
+    });
+  </script>
+
+</body>
+
+</html>

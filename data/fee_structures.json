@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1765630310140,
+    "className": "Class 12",
+    "tuition": 2500,
+    "development": 500,
+    "sports": 0,
+    "transport": 0,
+    "exam": 150,
+    "annual": 15500
+  },
+  {
+    "id": 1765647588559,
+    "className": "Class 6",
+    "tuition": 1000,
+    "development": 100,
+    "sports": 150,
+    "transport": 0,
+    "exam": 100,
+    "annual": 13000
+  }
+]

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booklist - SVM</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/en/0/01/Vidyabharti.png" />
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand">
+      <img src="https://upload.wikimedia.org/wikipedia/en/0/01/Vidyabharti.png" alt="SVM logo">
+      <div>
+        <h1>Saraswati Vidya Mandir</h1>
+        <p class="tagline">School</p>
+      </div>
+    </div>
+    <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="announcements.html">Announcements</a>
+                <a href="downloads.html">Downloads</a>
+                <div class="nav-dropdown">
+                    <a href="#">Our School</a>
+                    <div class="dropdown-menu">
+                        <a href="about-us.html" style="color:#FF8C42">About Us</a>
+                        <a href="contact.html" style="color:#FF8C42">Contact</a>
+                        <a href="staff.html" style="color:#FF8C42">Staff</a>
+                    </div>
+                </div>
+                <a href="booklist.html" class="active">Booklist</a>
+                <a href="admission.html">Admission</a>
+                <a href="fee.html">Fee Payment</a>
+                <a class="admin-link" href="admin.html">Admin Login</a>
+            </nav>
+            <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+    <div class="social-links">
+      <p align="right" style="color: #FF8C42;">Follow us on.</p>
+      <a href="https://www.facebook.com/@SvmSultanpur" title="facebook" target="_blank" rel="noopenr noreferrer"
+        aria-label="Facebook">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a6 6 0 0 0-6 6v3H7v4h2v8h4v-8h3l1-4h-4V8a2 2 0 0 1 2-2h3z"></path>
+        </svg>
+      </a>
+      <a href="https://www.youtube.com/@svmsultanpur1972" title="YouTube" target="_blank" aria-label="YouTube">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+        </svg>
+      </a>
+      <a href="https://www.instagram.com/slnsultanpur" title="instagram" target="_blank" rel="noopener noreferrer"
+        aria-label="Instagram">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z" />
+          <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" />
+        </svg>
+      </a>
+      <a href="mailto:slnsultanpur@gmail.com" title="Mail" aria-label="Email">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="content">
+      <section class="card booklist-card">
+        <div class="booklist-header">
+          <h2 style="margin:0">School Booklist</h2>
+          <p style="color:var(--muted);margin:6px 0 0;font-size:0.95rem">Find recommended books for your class and
+            subject</p>
+          <button id="refreshBtn" class="btn" style="margin-top:12px;padding:8px 14px;font-size:0.9rem">🔄
+            Refresh</button>
+        </div>
+
+        <!-- Breadcrumb / Selection Path -->
+        <div class="booklist-breadcrumb">
+          <span id="breadcrumb"></span>
+        </div>
+
+        <!-- Main Selector Grid -->
+        <div class="booklist-selector">
+          <!-- Classes Column -->
+          <div class="selector-column">
+            <div class="column-header">
+              <h3>Classes</h3>
+              <p class="column-hint">Select your class</p>
+            </div>
+            <div id="classesPanel" class="selector-list">
+              <!-- Classes will be populated here -->
+            </div>
+          </div>
+
+          <!-- Stream Column (for 11 & 12) -->
+          <div class="selector-column" id="streamColumn" style="display:none">
+            <div class="column-header">
+              <h3>🎯 Stream</h3>
+              <p class="column-hint"><span id="selectedClass"></span></p>
+            </div>
+            <div id="streamsPanel" class="selector-list">
+              <!-- Streams will be populated for class 11/12 -->
+            </div>
+          </div>
+
+          <!-- Subjects Column -->
+          <div class="selector-column" id="subjectsColumn" style="display:none">
+            <div class="column-header">
+              <h3>📖 Subjects</h3>
+              <p class="column-hint"><span id="selectedStream"></span></p>
+            </div>
+            <div id="subjectsPanel" class="selector-list">
+              <p style="color:#aaa;text-align:center;padding:20px">Select a class first</p>
+            </div>
+          </div>
+
+          <!-- Books Display Column -->
+          <div class="selector-column" id="booksColumn" style="display:none">
+            <div class="column-header">
+              <h3>📕 Recommended Books</h3>
+              <p class="column-hint"><span id="selectedSubject"></span></p>
+            </div>
+            <div id="booksPanel" class="selector-list books-display">
+              <p style="color:#aaa;text-align:center;padding:20px">Select a subject first</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h5>Reach Us</h5>
+        <p>Saraswati Vidya Mandir<br>Gyankunj Vivekanand Nagar, Sultanpur (U.P)</p>
+      </div>
+      <div>
+        <h5>Important Links</h5>
+        <ul>
+          <li><a href="mandatory-disclosure.html">Mandatory Disclosure</a></li>
+          <li><a href="#">IT Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p>principal@svm.example<br>+91 12345 67890</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const classesPanel = document.getElementById('classesPanel');
+      const streamsPanel = document.getElementById('streamsPanel');
+      const subjectsPanel = document.getElementById('subjectsPanel');
+      const booksPanel = document.getElementById('booksPanel');
+      const streamColumn = document.getElementById('streamColumn');
+      const subjectsColumn = document.getElementById('subjectsColumn');
+      const booksColumn = document.getElementById('booksColumn');
+      const selectedClassSpan = document.getElementById('selectedClass');
+      const selectedStreamSpan = document.getElementById('selectedStream');
+      const selectedSubjectSpan = document.getElementById('selectedSubject');
+      const breadcrumbEl = document.getElementById('breadcrumb');
+
+      const streams = ['PCM', 'PCB', 'Commerce', 'Humanities'];
+
+      // Default classes 6-12
+      const defaultClasses = Array.from({ length: 7 }, (_, i) => ({
+        name: `Class ${6 + i}`,
+        subjects: []
+      }));
+
+      let booklist = [];
+      let selectedClass = null;
+      let selectedStream = null;
+      let selectedSubject = null;
+
+      // Load booklist from API
+      async function loadBooklist() {
+        try {
+          const res = await fetch('/api/booklist');
+          if (res.ok) {
+            const apiData = await res.json();
+            // Merge API data with default classes
+            booklist = defaultClasses.map(defaultClass => {
+              const apiClass = apiData.find(c => c.name === defaultClass.name);
+              return apiClass || defaultClass;
+            });
+          } else {
+            booklist = defaultClasses;
+          }
+        } catch (e) {
+          console.error('Failed to load booklist', e);
+          booklist = defaultClasses;
+        }
+        renderClasses();
+        updateBreadcrumb();
+      }
+
+      // Load initially
+      await loadBooklist();
+
+      // Add refresh button listener
+      const refreshBtn = document.getElementById('refreshBtn');
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', async () => {
+          refreshBtn.textContent = '⏳ Loading...';
+          refreshBtn.disabled = true;
+          await loadBooklist();
+          refreshBtn.textContent = '🔄 Refresh';
+          refreshBtn.disabled = false;
+        });
+      }
+
+      function updateBreadcrumb() {
+        const parts = [];
+        if (selectedClass) parts.push(selectedClass.name);
+        if (selectedStream) parts.push(selectedStream);
+        if (selectedSubject) parts.push(selectedSubject.name);
+        breadcrumbEl.innerHTML = parts.length > 0
+          ? '<strong>Selection:</strong> ' + parts.join(' → ')
+          : '<span style="color:#aaa">Start by selecting a class</span>';
+      }
+
+      function renderClasses() {
+        classesPanel.innerHTML = '';
+        for (const classItem of booklist) {
+          const btn = document.createElement('button');
+          btn.className = 'selector-btn class-btn';
+          btn.textContent = classItem.name;
+          btn.addEventListener('click', () => selectClass(classItem));
+          classesPanel.appendChild(btn);
+        }
+      }
+
+      function selectClass(classItem) {
+        selectedClass = classItem;
+        selectedStream = null;
+        selectedSubject = null;
+        selectedClassSpan.textContent = classItem.name;
+        selectedStreamSpan.textContent = '';
+        selectedSubjectSpan.textContent = '';
+        updateBreadcrumb();
+
+        // Highlight selected class
+        document.querySelectorAll('.class-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.textContent === classItem.name);
+        });
+
+        // Check if class is 11 or 12
+        if (classItem.name === 'Class 11' || classItem.name === 'Class 12') {
+          streamColumn.style.display = 'block';
+          subjectsColumn.style.display = 'none';
+          booksColumn.style.display = 'none';
+          renderStreams();
+        } else {
+          streamColumn.style.display = 'none';
+          subjectsColumn.style.display = 'block';
+          booksColumn.style.display = 'block';
+          renderSubjects();
+          booksPanel.innerHTML = '<p style="color:#aaa;text-align:center;padding:20px">Select a subject</p>';
+        }
+      }
+
+      function renderStreams() {
+        streamsPanel.innerHTML = '';
+        for (const stream of streams) {
+          const btn = document.createElement('button');
+          btn.className = 'selector-btn stream-btn';
+          btn.textContent = stream;
+          btn.addEventListener('click', () => selectStream(stream));
+          streamsPanel.appendChild(btn);
+        }
+      }
+
+      function selectStream(stream) {
+        selectedStream = stream;
+        selectedSubject = null;
+        selectedStreamSpan.textContent = stream;
+        selectedSubjectSpan.textContent = '';
+        updateBreadcrumb();
+
+        // Highlight selected stream
+        document.querySelectorAll('.stream-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.textContent === stream);
+        });
+
+        // Show subjects and books columns
+        subjectsColumn.style.display = 'block';
+        booksColumn.style.display = 'block';
+
+        // Filter subjects by stream
+        renderSubjectsByStream();
+        booksPanel.innerHTML = '<p style="color:#aaa;text-align:center;padding:20px">Select a subject</p>';
+      }
+
+      function renderSubjectsByStream() {
+        subjectsPanel.innerHTML = '';
+        if (!selectedClass || !selectedClass.subjects) {
+          subjectsPanel.innerHTML = '<p style="color:#aaa;text-align:center;padding:20px">No subjects available</p>';
+          return;
+        }
+
+        // Filter subjects that match the selected stream
+        const filteredSubjects = selectedClass.subjects.filter(subject => {
+          if (!subject.stream) return true;
+          return subject.stream === selectedStream;
+        });
+
+        if (filteredSubjects.length === 0) {
+          subjectsPanel.innerHTML = '<p style="color:#aaa;text-align:center;padding:20px">No subjects available for this stream</p>';
+          return;
+        }
+
+        for (const subject of filteredSubjects) {
+          const btn = document.createElement('button');
+          btn.className = 'selector-btn subject-btn';
+          btn.textContent = subject.name;
+          btn.addEventListener('click', () => selectSubject(subject));
+          subjectsPanel.appendChild(btn);
+        }
+      }
+
+      function renderSubjects() {
+        subjectsPanel.innerHTML = '';
+        if (!selectedClass || !selectedClass.subjects || selectedClass.subjects.length === 0) {
+          subjectsPanel.innerHTML = '<p style="color:#aaa;text-align:center;padding:20px">No subjects available</p>';
+          return;
+        }
+        for (const subject of selectedClass.subjects) {
+          const btn = document.createElement('button');
+          btn.className = 'selector-btn subject-btn';
+          btn.textContent = subject.name;
+          btn.addEventListener('click', () => selectSubject(subject));
+          subjectsPanel.appendChild(btn);
+        }
+      }
+
+      function selectSubject(subject) {
+        selectedSubject = subject;
+        selectedSubjectSpan.textContent = subject.name;
+        updateBreadcrumb();
+
+        // Highlight selected subject
+        document.querySelectorAll('.subject-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.textContent === subject.name);
+        });
+
+        // Render books
+        renderBooks();
+      }
+
+      function renderBooks() {
+        booksPanel.innerHTML = '';
+        if (!selectedSubject || !selectedSubject.books || selectedSubject.books.length === 0) {
+          booksPanel.innerHTML = '<p style="color:#aaa;text-align:center;padding:20px">No books available</p>';
+          return;
+        }
+        const ul = document.createElement('ul');
+        ul.style.listStyle = 'none';
+        ul.style.padding = '0';
+        ul.style.margin = '0';
+        for (const book of selectedSubject.books) {
+          const li = document.createElement('li');
+          li.className = 'book-card';
+          const typeEl = document.createElement('span');
+          typeEl.className = 'book-type';
+          typeEl.textContent = book.type;
+          const titleEl = document.createElement('span');
+          titleEl.className = 'book-title';
+          titleEl.textContent = book.title;
+          li.appendChild(typeEl);
+          li.appendChild(titleEl);
+          ul.appendChild(li);
+        }
+        booksPanel.appendChild(ul);
+      }
+    });
+  </script>
+
+</body>
+
+</html>

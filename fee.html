@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fee Payment Portal - SVM</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/en/0/01/Vidyabharti.png" />
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand">
+      <img src="https://upload.wikimedia.org/wikipedia/en/0/01/Vidyabharti.png" alt="SVM logo" />
+      <div>
+        <h1>Saraswati Vidya Mandir</h1>
+        <p class="tagline">Fee Payment Portal</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="announcements.html">Announcements</a>
+      <a href="downloads.html">Downloads</a>
+      <div class="nav-dropdown">
+        <a href="#">Our School</a>
+        <div class="dropdown-menu">
+          <a href="about-us.html" style="color:#FF8C42">About Us</a>
+          <a href="contact.html" style="color:#FF8C42">Contact</a>
+          <a href="staff.html" style="color:#FF8C42">Staff</a>
+        </div>
+      </div>
+      <a href="booklist.html">Booklist</a>
+      <a href="admission.html">Admission</a>
+      <a href="fee.html">Fee Payment</a>
+      <a class="admin-link" href="admin.html">Admin Login</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+    <div class="social-links">
+      <p align="right" style="color: #FF8C42;">Our Social channels:</p>
+      <a href="https://www.facebook.com/@SvmSultanpur" title="facebook" target="_blank" rel="noopenr noreferrer"
+        aria-label="Facebook">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a6 6 0 0 0-6 6v3H7v4h2v8h4v-8h3l1-4h-4V8a2 2 0 0 1 2-2h3z"></path>
+        </svg>
+      </a>
+      <a href="https://www.youtube.com/@svmsultanpur1972" title="YouTube" target="_blank" aria-label="YouTube">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+        </svg>
+      </a>
+      <a href="https://www.instagram.com/slnsultanpur" title="instagram" target="_blank" rel="noopener noreferrer"
+        aria-label="Instagram">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/>
+          <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
+        </svg>
+      </a>
+      <a href="mailto:slnsultanpur@gmail.com" title="Mail" aria-label="Email">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="content">
+      <!-- Fee Structure Section -->
+      <section class="card portal-card">
+        <h2>Fee Payment Portal</h2>
+        <p style="color:var(--muted);margin-bottom:20px">Manage your fee payments and view fee structure</p>
+
+        <!-- Tabs -->
+        <div class="portal-tabs">
+          <button class="tab-btn active" data-tab="feeStructure">📊 Fee Structure</button>
+          <button class="tab-btn" data-tab="payments">💰 Make Payment</button>
+          <button class="tab-btn" data-tab="history">📜 Payment History</button>
+        </div>
+
+        <!-- Fee Structure Tab -->
+        <div id="feeStructure" class="tab-content active">
+          <div class="fee-structure">
+            <div class="fee-class-selector">
+              <label for="classSelect">Select Class:</label>
+              <select id="classSelect" class="input" onchange="updateFeeStructure()">
+                <option value="">-- All Classes --</option>
+                <option value="Class 6">Class 6</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+                <option value="Class 11">Class 11 (PCM/PCB/Commerce)</option>
+                <option value="Class 12">Class 12 (PCM/PCB/Commerce)</option>
+              </select>
+            </div>
+
+            <div class="fee-grid" id="feeGrid">
+              <!-- Fee cards generated by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Tab -->
+        <div id="payments" class="tab-content">
+          <div class="payment-section">
+            <h3>Make Payment</h3>
+            <form id="paymentForm" class="portal-form">
+              <div class="form-row">
+                <label for="studentClass">Class *</label>
+                <select id="studentClass" name="studentClass" required class="input">
+                  <option value="">-- Select Class --</option>
+                  <option value="Class 6">Class 6</option>
+                  <option value="Class 7">Class 7</option>
+                  <option value="Class 8">Class 8</option>
+                  <option value="Class 9">Class 9</option>
+                  <option value="Class 10">Class 10</option>
+                  <option value="Class 11">Class 11</option>
+                  <option value="Class 12">Class 12</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label for="studentRoll">Enrollment Number *</label>
+                <input id="studentRoll" type="text" name="studentRoll" required placeholder="e.g., 001" class="input" />
+              </div>
+
+              <div class="form-row">
+                <label for="studentName">Student Name *</label>
+                <input id="studentName" type="text" name="studentName" required class="input" />
+              </div>
+
+              <div class="form-row">
+                <label for="feeType">Payment For *</label>
+                <select id="feeType" name="feeType" required class="input" onchange="updatePaymentAmount()">
+                  <option value="">-- Select Fee Type --</option>
+                  <option value="Tuition">Tuition Fee</option>
+                  <option value="Development">Development Fee</option>
+                  <option value="Sports">Sports Fee</option>
+                  <option value="Transport">Transport Fee</option>
+                  <option value="Exam">Exam Fee</option>
+                  <option value="Annual">Annual Charges</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label for="feeMonth">Month/Term *</label>
+                <select id="feeMonth" name="feeMonth" required class="input">
+                  <option value="">-- Select Month --</option>
+                  <option value="April">April</option>
+                  <option value="May">May</option>
+                  <option value="June">June</option>
+                  <option value="July">July</option>
+                  <option value="August">August</option>
+                  <option value="September">September</option>
+                  <option value="October">October</option>
+                  <option value="November">November</option>
+                  <option value="December">December</option>
+                  <option value="January">January</option>
+                  <option value="February">February</option>
+                  <option value="March">March</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label for="parentEmail">Parent Email *</label>
+                <input id="parentEmail" type="email" name="parentEmail" required class="input" />
+              </div>
+
+              <div class="form-row">
+                <label for="parentPhone">Phone Number *</label>
+                <input id="parentPhone" type="tel" name="parentPhone" required class="input" />
+              </div>
+
+              <div class="payment-summary">
+                <h4>Payment Summary</h4>
+                <div class="summary-row">
+                  <span>Fee Amount:</span>
+                  <strong id="amountDisplay">₹ 5000</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Processing Fee (2%):</span>
+                  <strong id="processingFeeDisplay">₹ 100</strong>
+                </div>
+                <div class="summary-row total">
+                  <span>Total Payable:</span>
+                  <strong id="totalDisplay">₹ 5100</strong>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Proceed to Payment</button>
+                <button type="reset" class="btn ghost">Clear</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Payment History Tab -->
+        <div id="history" class="tab-content">
+          <div class="history-section">
+            <h3>Payment History</h3>
+            <form id="historySearchForm" class="portal-form">
+              <div class="form-row">
+                <label for="searchRoll">Student Enrollment Number</label>
+                <input id="searchRoll" type="text" name="searchRoll" placeholder="e.g., 001" class="input" />
+              </div>
+              <button type="submit" class="btn">Search</button>
+            </form>
+
+            <div id="historyResults" class="history-table">
+              <!-- History records shown here -->
+              <p style="text-align:center;color:var(--muted)">No records found. Search by roll number to view payment
+                history.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Information Section -->
+      <section class="info-columns">
+        <div class="info-card">
+          <h4>Fee Structure Notes</h4>
+          <ul>
+            <li>Fees are payable before the last day of each month</li>
+            <li>Late fee of ₹500 will be charged if paid after month-end</li>
+            <li>Annual charges include sports, cultural, and development fees</li>
+            <li>Transport fees vary by distance</li>
+            <li>Sibling discount of 10% applicable on tuition fee</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h4>Payment Methods</h4>
+          <ul>
+            <li>✓ Credit/Debit Card</li>
+            <li>✓ Net Banking</li>
+            <li>✓ UPI (Google Pay, PhonePe, etc.)</li>
+            <li>✓ Bank Transfer</li>
+            <li>✓ Check/DD (Manual)</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h4>❓ Need Help?</h4>
+          <p><strong>Payment Issues:</strong> support@svm.example</p>
+          <p><strong>Fee Related:</strong> fees@svm.example</p>
+          <p><strong>Phone:</strong> +91 12345 67890</p>
+          <p><strong>Office:</strong> Mon-Fri 10:00 AM - 3:00 PM</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h5>Reach Us</h5>
+        <p>Saraswati Vidya Mandir<br>Gyankunj Vivekanand Nagar, Sultanpur (U.P)</p>
+      </div>
+      <div>
+        <h5>Important Links</h5>
+        <ul>
+          <li><a href="mandatory-disclosure.html">Mandatory Disclosure</a></li>
+          <li><a href="#">IT Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p><a href="mailto:slnsultanpur@gmail.com">mail Us</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script>
+    let feeStructures = {};
+
+    // Load fee structures from API
+    async function loadFeeStructures() {
+      try {
+        const res = await fetch('/api/fee-structures');
+        const data = await res.json();
+
+        // Convert array to object for easy lookup
+        if (Array.isArray(data)) {
+          data.forEach(fee => {
+            feeStructures[fee.className] = {
+              tuition: fee.tuition,
+              development: fee.development || 0,
+              sports: fee.sports || 0,
+              transport: fee.transport || 0,
+              exam: fee.exam || 0,
+              annual: fee.annual || 0
+            };
+          });
+        }
+        updateFeeStructure();
+      } catch (err) {
+        console.error('Failed to load fee structures:', err);
+        // Fallback to defaults if API fails
+        feeStructures = {
+          'Class 6': { tuition: 5000, development: 2000, sports: 1500, transport: 2000, exam: 500, annual: 1000 },
+          'Class 7': { tuition: 5000, development: 2000, sports: 1500, transport: 2000, exam: 500, annual: 1000 },
+          'Class 8': { tuition: 5500, development: 2000, sports: 1500, transport: 2000, exam: 500, annual: 1000 },
+          'Class 9': { tuition: 5500, development: 2500, sports: 1500, transport: 2000, exam: 500, annual: 1500 },
+          'Class 10': { tuition: 6000, development: 2500, sports: 1500, transport: 2000, exam: 1000, annual: 1500 },
+          'Class 11': { tuition: 7000, development: 3000, sports: 2000, transport: 2500, exam: 1000, annual: 2000 },
+          'Class 12': { tuition: 7000, development: 3000, sports: 2000, transport: 2500, exam: 1000, annual: 2000 }
+        };
+        updateFeeStructure();
+      }
+    }
+
+    function updateFeeStructure() {
+      const selectedClass = document.getElementById('classSelect').value;
+      const feeGrid = document.getElementById('feeGrid');
+      feeGrid.innerHTML = '';
+
+      const classesToShow = selectedClass ? [selectedClass] : Object.keys(feeStructures);
+
+      classesToShow.forEach(className => {
+        const fees = feeStructures[className];
+        if (!fees) return;
+        const html = `
+          <div class="fee-card">
+            <h4>${className}</h4>
+            <div class="fee-item"><span>Tuition Fee:</span><strong>₹${fees.tuition}</strong></div>
+            <div class="fee-item"><span>Development Fee:</span><strong>₹${fees.development}</strong></div>
+            <div class="fee-item"><span>Sports Fee:</span><strong>₹${fees.sports}</strong></div>
+            <div class="fee-item"><span>Transport Fee:</span><strong>₹${fees.transport}</strong></div>
+            <div class="fee-item"><span>Exam Fee:</span><strong>₹${fees.exam}</strong></div>
+            <div class="fee-item"><span>Annual Charges:</span><strong>₹${fees.annual}</strong></div>
+            <div class="fee-total">Total Monthly: <strong>₹${Object.values(fees).reduce((a, b) => a + b, 0)}</strong></div>
+          </div>
+        `;
+        feeGrid.innerHTML += html;
+      });
+    }
+
+    function updatePaymentAmount() {
+      const feeType = document.getElementById('feeType').value;
+      const studentClass = document.getElementById('studentClass').value;
+
+      if (!feeType || !studentClass) {
+        document.getElementById('amountDisplay').textContent = '₹ 0';
+        document.getElementById('processingFeeDisplay').textContent = '₹ 0';
+        document.getElementById('totalDisplay').textContent = '₹ 0';
+        return;
+      }
+
+      const fees = feeStructures[studentClass];
+      if (!fees) {
+        document.getElementById('amountDisplay').textContent = '₹ 0';
+        document.getElementById('processingFeeDisplay').textContent = '₹ 0';
+        document.getElementById('totalDisplay').textContent = '₹ 0';
+        return;
+      }
+
+      const feeKey = feeType.toLowerCase();
+      const amount = fees[feeKey] || 5000;
+      const processingFee = Math.round(amount * 0.02);
+      const total = amount + processingFee;
+
+      document.getElementById('amountDisplay').textContent = `₹ ${amount}`;
+      document.getElementById('processingFeeDisplay').textContent = `₹ ${processingFee}`;
+      document.getElementById('totalDisplay').textContent = `₹ ${total}`;
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabName = btn.dataset.tab;
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+        btn.classList.add('active');
+      });
+    });
+
+
+    // Payment Form Submit - Redirect to external payment portal
+    document.getElementById('paymentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+
+      try {
+        showLoader('Processing payment...');
+        const res = await fetch('/api/fee-payment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        hideLoader();
+
+        if (res.ok) {
+          alert('Redirecting to payment gateway...');
+          // Redirect to external payment portal
+          window.location.href = 'https://school.edii.in/fees-ssmsln1';
+          e.target.reset();
+        } else {
+          alert('Error processing payment. Please try again.');
+        }
+      } catch (err) {
+        hideLoader();
+        alert('Error: ' + err.message);
+      }
+    });
+
+    // Search Payment History
+    document.getElementById('historySearchForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const roll = document.getElementById('searchRoll').value;
+
+      try {
+        showLoader('Fetching payment history...');
+        const res = await fetch(`/api/payment-history?roll=${roll}`);
+        const data = await res.json();
+        hideLoader();
+
+        const resultsDiv = document.getElementById('historyResults');
+        if (data.payments && data.payments.length > 0) {
+          let html = '<table class="history-table-data"><thead><tr><th>Date</th><th>Class</th><th>Fee Type</th><th>Amount</th><th>Status</th></tr></thead><tbody>';
+          data.payments.forEach(p => {
+            html += `<tr><td>${p.date}</td><td>${p.class}</td><td>${p.feeType}</td><td>₹${p.amount}</td><td><span class="badge ${p.status.toLowerCase()}">${p.status}</span></td></tr>`;
+          });
+          html += '</tbody></table>';
+          resultsDiv.innerHTML = html;
+        } else {
+          resultsDiv.innerHTML = '<p style="text-align:center;color:var(--muted)">No payment records found for this roll number.</p>';
+        }
+      } catch (err) {
+        hideLoader();
+        alert('Error fetching history: ' + err.message);
+      }
+    });
+
+    // Initialize - Load fee structures from API
+    loadFeeStructures();
+  </script>
+</body>
+
+</html>

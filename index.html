@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Saraswati Vidya Mandir</title>
+    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/en/0/01/Vidyabharti.png" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* ===== MOBILE FIRST LAYOUT CSS ===== */
+        @media (max-width: 768px) {
+            * {
+                box-sizing: border-box !important;
+            }
+
+            html,
+            body {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow-x: hidden !important;
+            }
+
+            /* Header Full Width */
+            .site-header {
+                width: 100vw !important;
+                width: 100% !important;
+                padding: 8px 12px !important;
+                margin: 0 !important;
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+                left: 0 !important;
+                right: 0 !important;
+                box-sizing: border-box !important;
+            }
+
+            .header-top {
+                width: 100% !important;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex: 1;
+                min-width: 0;
+            }
+
+            .brand h1 {
+                font-size: 0.9rem !important;
+                margin: 0 !important;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .brand p.tagline {
+                font-size: 0.75rem !important;
+                margin: 0 !important;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .menu-toggle {
+                display: block !important;
+                margin-left: auto;
+            }
+
+            .social-links {
+                display: flex !important;
+                gap: 8px !important;
+                align-items: center !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: auto;
+                flex-shrink: 0;
+                order: 0;
+            }
+
+            .social-links p {
+                display: none !important;
+            }
+
+            .social-links a {
+                width: 28px !important;
+                height: 28px !important;
+                min-height: auto !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center;
+                border-radius: 4px !important;
+                background: rgba(255, 140, 66, 0.12) !important;
+                color: #ff8c42 !important;
+                text-decoration: none !important;
+                transition: all 200ms ease;
+            }
+
+            .social-links a:hover {
+                background: rgba(255, 140, 66, 0.25) !important;
+                transform: scale(1.1);
+            }
+
+            .social-icon {
+                width: 16px !important;
+                height: 16px !important;
+            }
+
+            /* Navigation Mobile Menu */
+            .nav {
+                display: none !important;
+                position: fixed !important;
+                left: 0 !important;
+                right: 0 !important;
+                top: 60px !important;
+                width: 100vw !important;
+                width: 100% !important;
+                background: #fff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                flex-direction: column;
+                z-index: 999 !important;
+                max-height: calc(100vh - 60px) !important;
+                overflow-y: auto !important;
+                box-sizing: border-box !important;
+            }
+
+            .nav.show {
+                display: flex !important;
+            }
+
+            .nav a {
+                padding: 14px 16px !important;
+                border-bottom: 1px solid #f0f0f0;
+                display: flex !important;
+                align-items: center;
+                min-height: 44px !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+                font-size: 0.95rem;
+            }
+
+            .dropdown-menu {
+                position: static !important;
+                background: #f9fafb !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+                display: none;
+            }
+
+            .dropdown-menu a {
+                padding: 12px 16px 12px 32px !important;
+                border-bottom: 1px solid #f0f0f0;
+                min-height: 44px !important;
+            }
+
+            /* Main Layout */
+            main.layout,
+            .layout {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                gap: 0 !important;
+                box-sizing: border-box !important;
+            }
+
+            /* Content Section */
+            .content {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-sizing: border-box !important;
+                display: block !important;
+            }
+
+            .content>div {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-sizing: border-box !important;
+            }
+
+            /* Marquee */
+            .content>div>marquee {
+                width: 100% !important;
+                padding: 8px 12px !important;
+                margin: 0 !important;
+                display: block !important;
+                box-sizing: border-box !important;
+                overflow: visible !important;
+                white-space: normal !important;
+            }
+
+            /* Hero Section */
+            .hero {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border-radius: 0 !important;
+                background: none !important;
+                box-sizing: border-box !important;
+                display: block;
+                position: relative;
+            }
+
+            .hero-inner {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-sizing: border-box !important;
+                position: relative;
+                display: block !important;
+            }
+
+            /* Slideshow */
+            .slideshow {
+                width: 100% !important;
+                height: auto !important;
+                aspect-ratio: 16 / 9 !important;
+                max-height: 280px !important;
+                min-height: 200px !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-sizing: border-box !important;
+                position: relative;
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+                border-radius: 0 !important;
+            }
+
+            .slideshow img {
+                width: 100% !important;
+                height: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                object-fit: contain !important;
+                display: block;
+                opacity: 0;
+                transition: opacity 0.8s ease-in-out;
+                position: absolute;
+                top: 0;
+                left: 0;
+            }
+
+            .slideshow img.active {
+                opacity: 1 !important;
+                z-index: 2;
+            }
+
+            /* Slideshow Controls */
+            .slideshow-controls {
+                position: absolute !important;
+                bottom: 12px !important;
+                right: 12px !important;
+                z-index: 10 !important;
+                display: flex !important;
+                gap: 6px !important;
+            }
+
+            .slideshow-controls button {
+                background: rgba(0, 0, 0, 0.4) !important;
+                color: #fff !important;
+                border: none !important;
+                padding: 6px 10px !important;
+                border-radius: 4px !important;
+                font-size: 0.9rem !important;
+                cursor: pointer;
+                transition: all 200ms ease;
+                min-height: auto !important;
+            }
+
+            .slideshow-controls button:hover {
+                background: rgba(0, 0, 0, 0.6) !important;
+            }
+
+            .slideshow-dots {
+                position: absolute !important;
+                left: 50% !important;
+                transform: translateX(-50%);
+                bottom: 14px !important;
+                z-index: 10 !important;
+                display: flex !important;
+                gap: 8px !important;
+                background: rgba(0, 0, 0, 0.25) !important;
+                padding: 8px 12px !important;
+                border-radius: 20px !important;
+                backdrop-filter: blur(4px);
+            }
+
+            .slideshow-dots button {
+                width: 8px !important;
+                height: 8px !important;
+                border-radius: 50% !important;
+                border: none !important;
+                background: rgba(255, 255, 255, 0.5) !important;
+                padding: 0 !important;
+                cursor: pointer;
+                transition: all 300ms ease;
+                min-height: auto !important;
+            }
+
+            .slideshow-dots button:hover {
+                background: rgba(255, 255, 255, 0.8) !important;
+                transform: scale(1.2);
+            }
+
+            .slideshow-dots button.active {
+                background: #fff !important;
+                width: 24px !important;
+                border-radius: 4px !important;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+
+            @keyframes marquee {
+                from {
+                    transform: translateX(0);
+                }
+                to {
+                    transform: translateX(-50%);
+                }
+            }
+            .card {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                margin-bottom: 12px !important;
+                padding: 12px 16px !important;
+                box-sizing: border-box !important;
+                border-radius: 4px !important;
+            }
+
+            .card h2,
+            .card h3,
+            .card h4 {
+                font-size: 1.05rem !important;
+                margin: 0 0 12px 0 !important;
+            }
+
+            /* Announcement Marquee */
+            .announcement-marquee-container {
+                width: 100% !important;
+                margin: 0 !important;
+                margin-bottom: 12px !important;
+                padding: 0 !important;
+                gap: 8px !important;
+                flex-direction: column !important;
+                box-sizing: border-box !important;
+                display: flex !important;
+            }
+
+            .announcement-marquee {
+                width: 100% !important;
+                height: auto !important;
+                min-height: 55px !important;
+                padding: 12px 14px !important;
+                margin: 0 !important;
+                box-sizing: border-box !important;
+                border-radius: 6px !important;
+                background: #f9fafb !important;
+                border: 1px solid #e6e6e6 !important;
+                display: flex !important;
+                align-items: center !important;
+                overflow: hidden !important;
+            }
+
+            .announcement-marquee-track {
+                display: flex !important;
+                gap: 20px !important;
+                width: 100% !important;
+                animation: marquee 20s linear infinite !important;
+            }
+
+            .marquee-item {
+                display: flex !important;
+                align-items: center !important;
+                gap: 8px !important;
+                padding: 6px 10px !important;
+                flex-shrink: 0 !important;
+                white-space: nowrap !important;
+            }
+
+            .marquee-item .mi-title {
+                font-weight: 600 !important;
+                color: var(--brand, #ff8c42) !important;
+                font-size: 0.92rem !important;
+                line-height: 1.3 !important;
+            }
+
+            .marquee-item .mi-meta {
+                color: #888 !important;
+                font-size: 0.8rem !important;
+            }
+
+            .marquee-controls {
+                width: 100% !important;
+                padding: 0 !important;
+                display: flex !important;
+                justify-content: center !important;
+                gap: 6px !important;
+            }
+
+            .marquee-controls .btn,
+            .marquee-controls button {
+                padding: 8px 12px !important;
+                min-height: 40px !important;
+                font-size: 0.9rem !important;
+            }
+        }
+
+        /* Feature Cards Grid */
+        .features-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 10px !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        .feature-card {
+            padding: 10px !important;
+            border-radius: 4px !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        .feature-icon {
+            width: 32px !important;
+            height: 32px !important;
+            margin: 0 auto 6px !important;
+            font-size: 0.9rem;
+        }
+
+        .feature-card h3 {
+            font-size: 0.9rem !important;
+            margin: 6px 0 4px !important;
+            line-height: 1.2 !important;
+        }
+
+        .feature-card p {
+            font-size: 0.8rem !important;
+            line-height: 1.4 !important;
+            margin: 0 !important;
+        }
+
+        /* Quick Links Grid */
+        .quick-links-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 8px !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        .quick-link-card {
+            padding: 10px !important;
+            border-radius: 4px !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        .quick-link-icon {
+            width: 28px !important;
+            height: 28px !important;
+            margin: 0 auto 4px !important;
+            font-size: 0.9rem;
+        }
+
+        .quick-link-card h3 {
+            font-size: 0.8rem !important;
+            margin: 4px 0 2px !important;
+            line-height: 1.2 !important;
+        }
+
+        .quick-link-card p {
+            font-size: 0.7rem !important;
+            margin: 0 !important;
+            line-height: 1.3 !important;
+        }
+
+        /* Forms */
+        .card form,
+        .upload-form {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 8px !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        .card label {
+            font-size: 0.9rem !important;
+            margin-bottom: 4px !important;
+            display: block !important;
+        }
+
+        .card input,
+        .card select,
+        .card textarea {
+            width: 100% !important;
+            padding: 10px 12px !important;
+            box-sizing: border-box !important;
+            border-radius: 4px !important;
+            font-size: 0.95rem !important;
+            line-height: 1.4 !important;
+        }
+
+        /* Buttons */
+        .btn,
+        button {
+            min-height: 44px !important;
+            padding: 10px 14px !important;
+            border-radius: 4px !important;
+            font-size: 0.95rem !important;
+            width: auto;
+        }
+
+        .form-actions {
+            flex-direction: column !important;
+            gap: 8px !important;
+            width: 100% !important;
+        }
+
+        .form-actions .btn {
+            width: 100% !important;
+        }
+
+        /* Footer */
+        footer {
+            width: 100vw !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 12px 16px !important;
+            box-sizing: border-box !important;
+            left: 0 !important;
+            right: 0 !important;
+            padding-left: max(16px, env(safe-area-inset-left)) !important;
+            padding-right: max(16px, env(safe-area-inset-right)) !important;
+        }
+
+        footer .footer-grid {
+            grid-template-columns: 1fr !important;
+            gap: 12px !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        footer h5 {
+            font-size: 0.95rem !important;
+            margin-bottom: 8px !important;
+        }
+
+        footer p,
+        footer li {
+            font-size: 0.9rem !important;
+            line-height: 1.4 !important;
+            margin: 0 !important;
+        }
+    </style>
+
+</head>
+
+<body>
+    <!--  <div class="banner-wrapper">
+        <img src="Images/SVM_Template.png" alt="Saraswati Vidya Mandir Banner" class="banner-image" />
+    </div> -->
+    <header class="site-header">
+        <div class="header-top">
+            <div class="brand">
+                <img src="https://upload.wikimedia.org/wikipedia/en/0/01/Vidyabharti.png" alt="SVM logo" />
+                <div>
+                    <h1>Saraswati Vidya Mandir</h1>
+                    <p class="tagline">Gyankunj Vivekanand Nagar, Sultanpur (U.P)</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="announcements.html">Announcements</a>
+                <a href="downloads.html">Downloads</a>
+                <div class="nav-dropdown">
+                    <a href="#">Our School</a>
+                    <div class="dropdown-menu">
+                        <a href="about-us.html" style="color:#FF8C42">About Us</a>
+                        <a href="contact.html" style="color:#FF8C42">Contact</a>
+                        <a href="staff.html" style="color:#FF8C42">Staff</a>
+                    </div>
+                </div>
+                <a href="booklist.html">Booklist</a>
+                <a href="admission.html">Admission</a>
+                <a href="fee.html">Fee Payment</a>
+                <a class="admin-link" href="admin.html">Admin Login</a>
+            </nav>
+            <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+        </div>
+        <div class="social-links">
+            <p align="right" style="color: #FF8C42;">Our Social channels:</p>
+            <a href="https://www.facebook.com/@SvmSultanpur" title="facebook" target="_blank" rel="noopenr noreferrer"
+                aria-label="Facebook">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 2h-3a6 6 0 0 0-6 6v3H7v4h2v8h4v-8h3l1-4h-4V8a2 2 0 0 1 2-2h3z"></path>
+                </svg>
+            </a>
+            <a href="https://www.youtube.com/@svmsultanpur1972" title="YouTube" target="_blank" aria-label="YouTube">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+            </a>
+            <a href="https://www.instagram.com/slnsultanpur" title="instagram" target="_blank" rel="noopener noreferrer"
+                aria-label="Instagram">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z" />
+                    <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" />
+                </svg>
+            </a>
+            <a href="mailto:slnsultanpur@gmail.com" title="Mail" aria-label="Email">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
+    <main class="layout">
+        <section class="content">
+            <section id="home" class="hero">
+                <div class="hero-inner">
+                    <div class="slideshow" id="mainSlideshow">
+                        <!-- slides are injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <section id="announcements" class="card">
+                <h3>Latest Announcements</h3>
+                <div class="announcement-marquee-container">
+                    <div class="announcement-marquee" id="announcementMarquee" tabindex="0"
+                        aria-label="Latest announcements">
+                        <div class="announcement-marquee-track" id="announcementTrack"></div>
+                    </div>
+                    <div class="marquee-controls">
+                        <button id="marqueePrev" class="btn small ghost" aria-label="Scroll left">◀</button>
+                        <button id="marqueePause" class="btn small" aria-label="Pause announcements">❚❚</button>
+                        <button id="marqueeNext" class="btn small ghost" aria-label="Scroll right">▶</button>
+                    </div>
+                </div>
+                <p class="view-all"><a href="announcements.html">View All Announcements →</a></p>
+            </section>
+            <!-- Why SVM Section -->
+            <section class="card why-section">
+                <h2 style="text-align:center;margin-bottom:32px;color:var(--brand)">Why Saraswati Vidya Mandir?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                        <h3>Academic Excellence</h3>
+                        <p>Rigorous curriculum designed to develop critical thinking and problem-solving skills</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="1"></circle>
+                            <circle cx="12" cy="5" r="1"></circle>
+                            <circle cx="6" cy="13" r="1"></circle>
+                            <circle cx="18" cy="13" r="1"></circle>
+                            <circle cx="6" cy="21" r="1"></circle>
+                            <circle cx="18" cy="21" r="1"></circle>
+                            <line x1="12" y1="6" x2="12" y2="11"></line>
+                            <line x1="7" y1="12" x2="11" y2="12"></line>
+                            <line x1="13" y1="12" x2="17" y2="12"></line>
+                            <line x1="8" y1="19" x2="10" y2="15"></line>
+                            <line x1="16" y1="19" x2="14" y2="15"></line>
+                        </svg>
+                        <h3>Holistic Development</h3>
+                        <p>Balance between academics, sports, arts, and character building</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <h3>Expert Faculty</h3>
+                        <p>Experienced and dedicated teachers committed to student success</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="3" y1="9" x2="21" y2="9"></line>
+                            <line x1="9" y1="21" x2="9" y2="9"></line>
+                        </svg>
+                        <h3>Modern Facilities</h3>
+                        <p>Well-equipped classrooms, labs, library, and sports facilities</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                            </path>
+                            <path d="M2 12h20"></path>
+                        </svg>
+                        <h3>Global Perspective</h3>
+                        <p>International exposure and cultural awareness programs</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                            </path>
+                        </svg>
+                        <h3>Care & Support</h3>
+                        <p>Individualized attention and counseling for every student</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                            <polyline points="7 5 7 13 17 13 17 5"></polyline>
+                            <line x1="9" y1="9" x2="15" y2="9"></line>
+                            <line x1="9" y1="17" x2="15" y2="17"></line>
+                        </svg>
+                        <h3>Hostel Facility</h3>
+                        <p>Safe and comfortable residential accommodation with nutritious meals and supervision</p>
+                    </div>
+                    <div class="feature-card">
+                        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                            <path d="M16 11h6"></path>
+                        </svg>
+                        <h3>Teacher-Student Engagement</h3>
+                        <p>Interactive learning experiences, mentorship programs, and collaborative projects for
+                            meaningful relationships</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Links Section -->
+            <section class="card quick-links-section">
+                <h2 style="text-align:center;margin-bottom:24px">Quick Links</h2>
+                <div class="quick-links-grid">
+                    <a href="admission.html" class="quick-link-card">
+                        <svg class="quick-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <h3>Admission</h3>
+                        <p>Apply for admission</p>
+                    </a>
+                    <a href="booklist.html" class="quick-link-card">
+                        <svg class="quick-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            <line x1="9" y1="6" x2="15" y2="6"></line>
+                            <line x1="9" y1="11" x2="15" y2="11"></line>
+                        </svg>
+                        <h3>Booklist</h3>
+                        <p>View class booklists</p>
+                    </a>
+                    <a href="fee.html" class="quick-link-card">
+                        <svg class="quick-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                            <line x1="1" y1="10" x2="23" y2="10"></line>
+                            <circle cx="18" cy="15" r="2.5"></circle>
+                        </svg>
+                        <h3>Fee Payment</h3>
+                        <p>Pay online fees</p>
+                    </a>
+                    <a href="downloads.html" class="quick-link-card">
+                        <svg class="quick-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <h3>Downloads</h3>
+                        <p>Download documents</p>
+                    </a>
+                    <a href="staff.html" class="quick-link-card">
+                        <svg class="quick-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <h3>Staff</h3>
+                        <p>Meet our team</p>
+                    </a>
+                    <a href="mandatory-disclosure.html" class="quick-link-card">
+                        <svg class="quick-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <line x1="12" y1="8" x2="12" y2="14"></line>
+                            <line x1="9" y1="11" x2="15" y2="11"></line>
+                        </svg>
+                        <h3>Disclosures</h3>
+                        <p>Important policies</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Admin panel moved to admin.html for separation -->
+
+            <!-- Downloads and Contact sections moved to separate pages: downloads.html, contact.html -->
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h5>Reach Us</h5>
+                <p>Saraswati Vidya Mandir<br>Gyankunj Vivekanand Nagar, Sultanpur (U.P)</p>
+            </div>
+            <div>
+                <h5>Important Links</h5>
+                <ul>
+                    <li><a href="mandatory-disclosure.html">Mandatory Disclosure</a></li>
+                    <li><a href="#">IT Policy</a></li>
+                    <li><a href="#">CBSE</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Contact</h5>
+                <p><a href="mailto:slnsultanpur@gmail.com">Mail Us</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+    <script>
+        // Fallback loader helpers if script.js hasn't executed yet
+        if (typeof window.showLoader !== 'function') {
+            window.showLoader = function (message = 'Loading') {
+                let g = document.getElementById('globalLoader');
+                if (!g) {
+                    g = document.createElement('div'); g.id = 'globalLoader'; g.className = 'show';
+                    const box = document.createElement('div'); box.className = 'loader-box';
+                    const s = document.createElement('span'); s.className = 'spinner';
+                    const msg = document.createElement('div'); msg.className = 'loader-msg'; msg.textContent = message;
+                    box.appendChild(s); box.appendChild(msg); g.appendChild(box);
+                    document.body.appendChild(g);
+                } else { g.classList.add('show'); const msgEl = g.querySelector('.loader-msg'); if (msgEl) msgEl.textContent = message; }
+                g.setAttribute('aria-hidden', 'false');
+            };
+            window.hideLoader = function () { const g = document.getElementById('globalLoader'); if (g) { g.classList.remove('show'); g.setAttribute('aria-hidden', 'true'); } };
+        }
+    </script>
+    <script>
+        // Fetch announcements from backend API and render
+        async function loadAnnouncements() {
+            try {
+                showLoader('Loading announcements...');
+                const res = await fetch('/api/announcements');
+                if (!res.ok) {
+                    console.error('API returned status:', res.status, res.statusText);
+                    return; // silently fail
+                }
+                const text = await res.text();
+                console.log('[DEBUG] /api/announcements response text:', text.substring(0, 100));
+                let announcements;
+                try {
+                    announcements = JSON.parse(text);
+                } catch (parseErr) {
+                    console.error('[PARSE ERROR] Response is not valid JSON:', parseErr);
+                    console.error('[RESPONSE CONTENT]', text.substring(0, 500));
+                    hideLoader();
+                    return;
+                }
+                hideLoader();
+                const ul = document.getElementById('announcementList');
+                if (ul) {
+                    ul.innerHTML = '';
+                    for (const n of announcements.slice(0, 3)) {
+                        const li = document.createElement('li');
+                        const date = document.createElement('span');
+                        const title = document.createElement('span');
+                        const link = document.createElement('a');
+                        date.className = 'date';
+                        title.className = 'title';
+                        link.className = 'download';
+                        date.textContent = new Date(n.date).toISOString().split('T')[0];
+                        title.textContent = n.title;
+                        link.href = n.url;
+                        link.textContent = 'Download';
+                        link.setAttribute('download', '');
+                        const view = document.createElement('button'); view.className = 'btn small ghost'; view.textContent = 'View'; view.addEventListener('click', () => showFileViewer(n.url, n.fileType, n.title));
+                        li.appendChild(date);
+                        li.appendChild(title);
+                        li.appendChild(link);
+                        li.appendChild(view);
+                        ul.appendChild(li);
+                    }
+                }
+
+                // also populate the news grid with thumbnail cards
+                const grid = document.getElementById('newsGrid');
+                if (grid) { grid.innerHTML = ''; for (const item of announcements.slice(0, 6)) { const card = document.createElement('div'); card.className = 'news-card'; const img = document.createElement('img'); img.src = item.thumbnail || (item.url && item.url.replace(/\.[^.]+$/, '.jpg')) || 'https://via.placeholder.com/600x400?text=SVM'; img.alt = item.title || 'news'; const h = document.createElement('h4'); h.textContent = item.title; const p = document.createElement('p'); p.textContent = new Date(item.date).toISOString().split('T')[0]; const a = document.createElement('a'); a.href = item.url; a.textContent = 'Read / Download'; a.className = 'btn'; a.style.marginTop = '8px'; a.style.alignSelf = 'flex-start'; card.appendChild(img); card.appendChild(h); card.appendChild(p); card.appendChild(a); grid.appendChild(card); } }
+                if (grid) { grid.innerHTML = ''; for (const item of announcements.slice(0, 6)) { const card = document.createElement('div'); card.className = 'news-card'; const img = document.createElement('img'); img.src = item.thumbnail || (item.url && item.url.replace(/\.[^.]+$/, '.jpg')) || 'https://via.placeholder.com/600x400?text=SVM'; img.alt = item.title || 'news'; const h = document.createElement('h4'); h.textContent = item.title; const p = document.createElement('p'); p.textContent = new Date(item.date).toISOString().split('T')[0]; const a = document.createElement('a'); a.href = item.url; a.textContent = 'Read / Download'; a.className = 'btn'; a.style.marginTop = '8px'; a.style.alignSelf = 'flex-start'; a.target = '_blank'; const view = document.createElement('button'); view.className = 'btn small ghost'; view.textContent = 'View'; view.style.marginLeft = '6px'; view.addEventListener('click', () => showFileViewer(item.url, item.fileType, item.title)); card.appendChild(img); card.appendChild(h); card.appendChild(p); const wrap = document.createElement('div'); wrap.style.display = 'flex'; wrap.style.alignItems = 'center'; wrap.appendChild(a); wrap.appendChild(view); card.appendChild(wrap); grid.appendChild(card); } }
+
+                // populate marquee with latest announcements
+                populateMarquee(announcements);
+                // hook marquee download buttons to show a brief loader
+                setTimeout(() => {
+                    document.querySelectorAll('.announcement-marquee a').forEach(a => a.addEventListener('click', () => { showLoader('Opening...'); setTimeout(hideLoader, 1200); }));
+                }, 200);
+            } catch (e) {
+                console.error('Failed loading announcements', e);
+                // Show error message in notices section
+                const ul = document.getElementById('announcementList');
+                if (ul) {
+                    ul.innerHTML = '<li style="color: red; padding: 10px;">Error loading announcements. Check browser console (F12) for details.</li>';
+                }
+            }
+        }
+
+        // marquee helpers
+        function populateMarquee(items) {
+            const track = document.getElementById('announcementTrack');
+            const marquee = document.getElementById('announcementMarquee');
+            if (!track || !marquee) return;
+            track.innerHTML = '';
+            if (!items || items.length === 0) { marquee.style.display = 'none'; return; }
+            marquee.style.display = 'block';
+            // build items
+            for (const n of items) {
+                const item = document.createElement('div'); item.className = 'marquee-item';
+                const title = document.createElement('div'); title.className = 'mi-title'; title.textContent = n.title;
+                const meta = document.createElement('div'); meta.className = 'mi-meta'; meta.textContent = new Date(n.date).toISOString().split('T')[0];
+                const a = document.createElement('a'); a.href = n.url; a.textContent = 'Download'; a.className = 'btn small ghost'; a.style.marginLeft = '8px'; a.target = '_blank';
+                item.appendChild(meta); item.appendChild(title); item.appendChild(a);
+                track.appendChild(item);
+            }
+            // clone items to create seamless loop
+            const children = Array.from(track.children);
+            for (const c of children) { track.appendChild(c.cloneNode(true)); }
+
+            // initialize controls
+            const btnPause = document.getElementById('marqueePause');
+            const btnPrev = document.getElementById('marqueePrev');
+            const btnNext = document.getElementById('marqueeNext');
+            let paused = false;
+            btnPause && btnPause.addEventListener('click', () => { paused = !paused; btnPause.textContent = paused ? '▶' : '❚❚'; track.style.animationPlayState = paused ? 'paused' : 'running'; });
+            btnPrev && btnPrev.addEventListener('click', () => { // nudge left
+                track.style.transform = 'translateX(40px)'; setTimeout(() => track.style.transform = 'translateX(0)', 300);
+            });
+            btnNext && btnNext.addEventListener('click', () => { track.style.transform = 'translateX(-40px)'; setTimeout(() => track.style.transform = 'translateX(0)', 300); });
+            // pause on hover/focus
+            marquee.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
+            marquee.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
+            marquee.addEventListener('focusin', () => track.style.animationPlayState = 'paused');
+            marquee.addEventListener('focusout', () => track.style.animationPlayState = 'running');
+        }
+        window.addEventListener('DOMContentLoaded', loadAnnouncements);
+    </script>
+    <script>
+        // slideshow: fetch images and cycle through them
+        async function initSlideshow() {
+            showLoader('Loading slideshow...');
+            try {
+                console.log('[SLIDESHOW] Fetching images from:', window.location.origin + '/api/mainpage-images');
+                const res = await fetch('/api/mainpage-images');
+                console.log('[SLIDESHOW] Response status:', res.status);
+                if (!res.ok) {
+                    const errText = await res.text();
+                    console.error('[SLIDESHOW] Failed to load (status ' + res.status + '):', errText);
+                    hideLoader();
+                    return;
+                }
+                const list = await res.json();
+                console.log('[SLIDESHOW] Loaded ' + list.length + ' images');
+                hideLoader();
+                const container = document.getElementById('mainSlideshow');
+                if (!container) return;
+                const dotsWrap = document.createElement('div'); dotsWrap.className = 'slideshow-dots';
+                const controlsWrap = document.createElement('div'); controlsWrap.className = 'slideshow-controls';
+                container.appendChild(dotsWrap);
+                container.appendChild(controlsWrap);
+                let active = 0; let timer = null;
+                function setActive(i) {
+                    const imgs = container.querySelectorAll('img');
+                    imgs.forEach((el, idx) => el.classList.toggle('active', idx === i));
+                    const dots = dotsWrap.querySelectorAll('button');
+                    dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+                    active = i;
+                }
+                let isPaused = false;
+                function startTimer() { timer = setInterval(() => setActive((active + 1) % list.length), 5000); }
+                function stopTimer() { if (timer) clearInterval(timer); }
+
+                list.forEach((it, i) => {
+                    const img = document.createElement('img');
+                    img.src = it.url; img.alt = it.name || 'slide';
+                    if (i === 0) img.classList.add('active');
+                    container.insertBefore(img, container.firstChild);
+                    const dot = document.createElement('button');
+                    dot.addEventListener('click', () => { if (!isPaused) { stopTimer(); setActive(i); startTimer(); } else { setActive(i); } });
+                    if (i === 0) dot.classList.add('active');
+                    dotsWrap.appendChild(dot);
+                });
+                // Previous/Next buttons
+                const prev = document.createElement('button'); prev.textContent = '‹';
+                const next = document.createElement('button'); next.textContent = '›';
+                prev.addEventListener('click', () => { if (!isPaused) stopTimer(); setActive((active - 1 + list.length) % list.length); if (!isPaused) startTimer(); });
+                next.addEventListener('click', () => { if (!isPaused) stopTimer(); setActive((active + 1) % list.length); if (!isPaused) startTimer(); });
+                controlsWrap.appendChild(prev); controlsWrap.appendChild(next);
+
+                // Pause/Play button
+                const pauseBtn = document.createElement('button');
+                pauseBtn.className = 'slideshow-pause-btn';
+                pauseBtn.setAttribute('aria-label', 'Pause slideshow');
+                pauseBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+                pauseBtn.addEventListener('click', () => {
+                    isPaused = !isPaused;
+                    if (isPaused) {
+                        stopTimer();
+                        pauseBtn.classList.add('paused');
+                        pauseBtn.setAttribute('aria-label', 'Play slideshow');
+                        pauseBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21"/></svg>';
+                    } else {
+                        startTimer();
+                        pauseBtn.classList.remove('paused');
+                        pauseBtn.setAttribute('aria-label', 'Pause slideshow');
+                        pauseBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+                    }
+                });
+                controlsWrap.appendChild(pauseBtn);
+                if (list.length > 1) startTimer();
+            } catch (err) {
+                console.error('[SLIDESHOW] Error:', err.message);
+                hideLoader();
+            }
+        }
+        window.addEventListener('DOMContentLoaded', initSlideshow);
+    </script>
+    <!-- Admin JS moved to admin.html -->
+</body>
+
+</html>

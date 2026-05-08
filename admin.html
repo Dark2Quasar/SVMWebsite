@@ -1,0 +1,2234 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - SVM</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/en/0/01/Vidyabharti.png" />
+  <style>
+    /* Hide all management sections by default */
+    #manage,
+    #slides,
+    #uploads,
+    #booklist,
+    #admissions,
+    #feeStructure,
+    #staff,
+    #mandatoryDisclosure {
+      display: none;
+    }
+
+    /* Show only the upload form by default */
+    #upload {
+      display: block;
+    }
+
+    /* Active tab styling */
+    .admin-toolbar a.active {
+      background: var(--brand);
+      color: white;
+      border-radius: 6px;
+    }
+
+    /* Responsive Admin Panel */
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .admin-toolbar a {
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      .content {
+        padding: 12px !important;
+        max-width: 100% !important;
+      }
+
+      .admin-toolbar a {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+      }
+
+      /* Password field responsive layout */
+      .pw-field {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center;
+      }
+
+      .pw-field .input {
+        width: 100% !important;
+        padding-right: 44px !important;
+        box-sizing: border-box !important;
+      }
+
+      .pw-toggle {
+        position: absolute !important;
+        right: 8px !important;
+        width: 36px !important;
+        height: 36px !important;
+        min-height: auto !important;
+      }
+
+      [style*="grid-template-columns: 1fr 1fr auto"],
+      [style*="grid-template-columns: 1fr 2fr auto"],
+      [style*="grid-template-columns: 1fr auto"],
+      [style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
+
+      /* Disclosure form buttons on tablet */
+      #addDisclosureBtn {
+        width: 100% !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .content {
+        padding: 8px !important;
+        max-width: 100% !important;
+      }
+
+      .card {
+        padding: 12px !important;
+      }
+
+      .btn {
+        padding: 8px 12px !important;
+        font-size: 0.85rem !important;
+      }
+
+      .admin-toolbar a {
+        padding: 6px 8px;
+        font-size: 0.8rem;
+      }
+
+      h4 {
+        font-size: 1rem !important;
+      }
+
+      /* Disclosure form on mobile */
+      #addDisclosureBtn {
+        width: 100% !important;
+        padding: 10px !important;
+      }
+
+      [style*="padding: 20px"] {
+        padding: 12px !important;
+      }
+
+      label {
+        font-size: 0.9rem !important;
+      }
+
+      .input {
+        font-size: 0.9rem !important;
+      }
+
+      /* Password field responsive on small mobile */
+      .pw-field {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+      }
+
+      .pw-field .input {
+        width: 100% !important;
+        padding-right: 40px !important;
+        box-sizing: border-box !important;
+      }
+
+      .pw-toggle {
+        position: absolute !important;
+        right: 6px !important;
+        width: 32px !important;
+        height: 32px !important;
+        padding: 4px !important;
+        min-height: auto !important;
+      }
+
+      .pw-icon {
+        width: 18px !important;
+        height: 18px !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="admin-page">
+
+  <header class="site-header">
+    <div class="social-links">
+      <p align="right" style="color: #FF8C42;">Our Social channels:</p>
+      <a href="https://www.facebook.com/@SvmSultanpur" title="facebook" target="_blank" rel="noopenr noreferrer"
+        aria-label="Facebook">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a6 6 0 0 0-6 6v3H7v4h2v8h4v-8h3l1-4h-4V8a2 2 0 0 1 2-2h3z"></path>
+        </svg>
+      </a>
+      <a href="https://www.youtube.com/@svmsultanpur1972" title="YouTube" target="_blank" aria-label="YouTube">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+        </svg>
+      </a>
+      <a href="https://www.instagram.com/slnsultanpur" title="instagram" target="_blank" rel="noopener noreferrer"
+        aria-label="Instagram">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/>
+          <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
+        </svg>
+      </a>
+      <a href="mailto:slnsultanpur@gmail.com" title="Mail" aria-label="Email">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+      </a>
+    </div>
+    <div class="header-top">
+      <div class="brand">
+        <img src="https://upload.wikimedia.org/wikipedia/en/0/01/Vidyabharti.png" alt="SVM logo" />
+        <div>
+          <h1>Saraswati Vidya Mandir</h1>
+          <p class="tagline">Admin Panel</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="announcements.html">Announcements</a>
+        <a href="downloads.html">Downloads</a>
+        <div class="nav-dropdown">
+          <a href="#">Our School</a>
+          <div class="dropdown-menu">
+            <a href="about-us.html" style="color:#FF8C42">About Us</a>
+            <a href="contact.html" style="color:#FF8C42">Contact</a>
+            <a href="staff.html" style="color:#FF8C42">Staff</a>
+          </div>
+        </div>
+        <a href="booklist.html">Booklist</a>
+        <a href="admission.html">Admission</a>
+        <a href="fee.html">Fee Payment</a>
+        <a class="admin-link" href="admin.html">Admin Login</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="content" style="max-width:900px;margin:auto">
+      <section class="card admin-panel">
+        <h3>Admin</h3>
+        <button id="panelLogoutBtn" class="btn ghost small"
+          style="display:none;position:absolute;top:12px;right:12px;z-index:6" aria-hidden="true"
+          aria-label="Sign out">Sign Out</button>
+        <div id="adminArea">
+          <div id="loginBox">
+            <p>Sign in to manage stuffs on portal.</p>
+            <form id="loginForm" class="form">
+              <div class="form-row">
+                <label for="username">Admin Id</label>
+                <input id="username" class="input" type="text" name="username" required>
+              </div>
+              <div class="form-row">
+                <label for="password">Password</label>
+                <div class="pw-field">
+                  <input id="password" class="input" type="password" name="password" required>
+                  <button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false">
+                    <svg class="pw-icon pw-icon-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path
+                        d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                      </path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                    <svg class="pw-icon pw-icon-show" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn" type="submit">Sign In</button>
+              </div>
+            </form>
+            <p id="loginMessage" style="color:crimson;margin-top:6px"></p>
+          </div>
+
+          <div id="adminPanel" style="display:none">
+            <p id="adminStatus">Logged in</p>
+            <p style="color: #FF8C42;">⚠️To prevent hoax spreading from this portal make sure to Sign out before leaving.</p>
+            <div class="admin-toolbar">
+              <a href="#upload" aria-current="page" class="active">Upload</a>
+              <a href="#manage">Manage Announcements</a>
+              <a href="#slides">Manage Slides</a>
+              <a href="#uploads">Manage Uploads</a>
+              <a href="#booklist">Manage Booklist</a>
+              <a href="#admissions">Manage Admissions</a>
+              <a href="#feeStructure">Fee Structure</a>
+              <a href="#staff">Manage Staff</a>
+              <a href="#mandatoryDisclosure">Mandatory Disclosure</a>
+            </div>
+            <div id="upload">
+              <form id="uploadForm" class="form" aria-label="upload-form">
+                <div class="form-row">
+                  <p id="adminStatus">Upload Announcement</p>
+                  <label for="uploadTitle">Title</label>
+                  <input id="uploadTitle" type="text" name="title">
+                </div>
+                <div class="form-row">
+                  <label for="uploadFile">File</label>
+                  <input id="uploadFile" type="file" name="file" required>
+                  <div id="uploadPreview" class="file-preview" style="display:none;margin-top:8px"></div>
+                </div>
+                <div class="form-row">
+                  <label for="uploadCategory">Category</label>
+                  <select id="uploadCategory" name="category">
+                    <option>Syllabus</option>
+                    <option>Circulars</option>
+                    <option>Time Table</option>
+                    <option>Results</option>
+                  </select>
+                </div>
+                <div class="form-actions">
+                  <button class="btn" type="submit">Upload</button>
+                </div>
+              </form>
+            </div>
+
+            <section id="manage" class="card">
+              <h4>Manage Announcements</h4>
+              <ul id="manageList"></ul>
+            </section>
+
+            <section id="slides" class="card">
+              <h4>Manage Slideshow</h4>
+              <form id="slideUploadForm" class="form">
+                <div class="form-row">
+                  <label for="slideFile">Image</label>
+                  <input id="slideFile" type="file" name="file" accept="image/*" required>
+                </div>
+                <div class="form-row">
+                  <label for="slideName">Title</label>
+                  <input id="slideName" type="text" name="name">
+                </div>
+                <div class="form-row">
+                  <label for="slideAlt">Alt</label>
+                  <input id="slideAlt" type="text" name="alt">
+                </div>
+                <div class="form-actions">
+                  <button class="btn" type="submit">Upload Slide</button>
+                </div>
+              </form>
+              <ul id="slidesList"></ul>
+            </section>
+
+            <section id="uploads" class="card">
+              <h4>All Uploads</h4>
+              <ul id="uploadsList"></ul>
+            </section>
+
+            <section id="booklist" class="card">
+              <h4>Manage Booklist</h4>
+              <p style="color:var(--muted);font-size:0.95rem;margin-bottom:24px">Organize books by Class → (Stream for
+                11/12) → Subject → Book Type</p>
+
+              <!-- Quick Add Section -->
+              <div
+                style="background:#f9fafb;border-radius:8px;padding:20px;margin-bottom:24px;border:2px dashed var(--brand)">
+                <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end">
+                  <div>
+                    <label for="selectClassName"
+                      style="display:block;font-weight:600;margin-bottom:6px;color:var(--brand)">Select Class</label>
+                    <select id="selectClassName" class="input" style="width:100%;padding:10px 12px">
+                      <option value="">-- Choose a Class --</option>
+                      <option value="Class 6">Class 6</option>
+                      <option value="Class 7">Class 7</option>
+                      <option value="Class 8">Class 8</option>
+                      <option value="Class 9">Class 9</option>
+                      <option value="Class 10">Class 10</option>
+                      <option value="Class 11">Class 11</option>
+                      <option value="Class 12">Class 12</option>
+                    </select>
+                  </div>
+                  <div id="streamSelectDiv" style="display:none">
+                    <label for="selectStream"
+                      style="display:block;font-weight:600;margin-bottom:6px;color:var(--brand)">Select Stream</label>
+                    <select id="selectStream" class="input" style="width:100%;padding:10px 12px">
+                      <option value="">-- Choose Stream --</option>
+                      <option value="PCM">PCM</option>
+                      <option value="PCB">PCB</option>
+                      <option value="Commerce">Commerce</option>
+                      <option value="Humanities">Humanities</option>
+                    </select>
+                  </div>
+                  <button id="addClassBtn" class="btn" type="button" style="padding:10px 20px">+ Add</button>
+                </div>
+              </div>
+
+              <!-- Classes list -->
+              <div id="classesContainer" class="booklist-classes-list"></div>
+
+              <!-- Empty state -->
+              <div id="booklistEmptyState" style="text-align:center;padding:40px 20px;color:var(--muted)">
+                <p style="font-size:1.1rem;margin:0">No classes added yet</p>
+                <p style="margin:6px 0 0;font-size:0.9rem">Select a class above to get started</p>
+              </div>
+            </section>
+
+            <section id="admissions" class="card">
+              <h4>Manage Admission Applications</h4>
+              <p style="color:var(--muted);font-size:0.95rem;margin-bottom:12px">Review and respond to student admission
+                applications</p>
+
+              <!-- Filters -->
+              <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+                <select id="admissionStatusFilter" class="input" style="padding:8px 10px;flex:1;max-width:200px"
+                  onchange="filterAdmissions()">
+                  <option value="">-- All Status --</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Rejected">Rejected</option>
+                  <option value="Under Review">Under Review</option>
+                </select>
+                <select id="admissionClassFilter" class="input" style="padding:8px 10px;flex:1;max-width:200px"
+                  onchange="filterAdmissions()">
+                  <option value="">-- All Classes --</option>
+                  <option value="Class 6">Class 6</option>
+                  <option value="Class 7">Class 7</option>
+                  <option value="Class 8">Class 8</option>
+                  <option value="Class 9">Class 9</option>
+                  <option value="Class 10">Class 10</option>
+                  <option value="Class 11">Class 11</option>
+                  <option value="Class 12">Class 12</option>
+                </select>
+              </div>
+
+              <!-- Admissions List -->
+              <div id="admissionsList" style="display:grid;gap:12px"></div>
+
+              <!-- Modal for viewing/editing admission -->
+              <div id="admissionModal"
+                style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:100;align-items:center;justify-content:center">
+                <div
+                  style="background:#fff;border-radius:10px;max-width:800px;width:90%;max-height:90vh;overflow-y:auto;padding:24px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+                    <h3 style="margin:0;color:var(--brand)">Admission Application Details</h3>
+                    <button onclick="closeAdmissionModal()"
+                      style="background:none;border:none;font-size:1.5rem;cursor:pointer">✕</button>
+                  </div>
+                  <div id="admissionDetails"
+                    style="background:#f9fafb;padding:16px;border-radius:8px;margin-bottom:20px"></div>
+
+                  <form id="admissionReplyForm" style="display:grid;gap:12px">
+                    <div class="form-row">
+                      <label for="admissionReplyStatus">Update Status *</label>
+                      <select id="admissionReplyStatus" class="input" required>
+                        <option value="">-- Select Status --</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Under Review">Under Review</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                      </select>
+                    </div>
+                    <div class="form-row">
+                      <label for="admissionReplyMessage">Message to Parent/Guardian</label>
+                      <textarea id="admissionReplyMessage" class="input" rows="5"
+                        placeholder="Type your response message..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                      <button type="submit" class="btn">Send Reply & Update Status</button>
+                      <button type="button" onclick="closeAdmissionModal()" class="btn ghost">Close</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>
+
+            <!-- Modal for file viewer -->
+            <div id="fileViewerModal"
+              style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:100;align-items:center;justify-content:center">
+              <div
+                style="background:#fff;border-radius:10px;max-width:90%;max-height:90vh;overflow-y:auto;padding:24px;display:flex;flex-direction:column">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+                  <h3 id="fileViewerTitle" style="margin:0;color:var(--brand)">File Preview</h3>
+                  <button onclick="closeFileViewer()"
+                    style="background:none;border:none;font-size:1.5rem;cursor:pointer">✕</button>
+                </div>
+                <div id="fileViewerContent"
+                  style="flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;background:#f9fafb;border-radius:8px;min-height:300px">
+                </div>
+                <div style="display:flex;gap:10px;margin-top:20px">
+                  <a id="fileViewerDownload" href="#" download class="btn">Download</a>
+                  <button onclick="closeFileViewer()" class="btn ghost">Close</button>
+                </div>
+              </div>
+            </div>
+
+            <section id="feeStructure" class="card">
+              <h4>Manage Fee Structure</h4>
+              <p style="color:var(--muted);font-size:0.95rem;margin-bottom:12px">Update tuition and other fees for each
+                class</p>
+
+              <!-- Fee Structure List -->
+              <div id="feeStructureList" style="display:grid;gap:12px"></div>
+
+              <!-- Add/Edit Fee Form -->
+              <div style="margin-top:20px;padding:16px;background:#f9fafb;border-radius:8px;border:1px solid #e2e8f0">
+                <h5 style="margin:0 0 12px;color:var(--brand)">Add/Edit Fee Structure</h5>
+                <form id="feeForm" class="portal-form">
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div class="form-row">
+                      <label for="feeClassName">Class Name *</label>
+                      <select id="feeClassName" name="className" required class="input">
+                        <option value="">-- Select or Create --</option>
+                        <option value="Class 6">Class 6</option>
+                        <option value="Class 7">Class 7</option>
+                        <option value="Class 8">Class 8</option>
+                        <option value="Class 9">Class 9</option>
+                        <option value="Class 10">Class 10</option>
+                        <option value="Class 11">Class 11</option>
+                        <option value="Class 12">Class 12</option>
+                      </select>
+                    </div>
+                    <div class="form-row">
+                      <label for="feeTuition">Tuition Fee (₹) *</label>
+                      <input id="feeTuition" type="number" name="tuition" required min="0" class="input" />
+                    </div>
+                    <div class="form-row">
+                      <label for="feeDevelopment">Development Fee (₹)</label>
+                      <input id="feeDevelopment" type="number" name="development" min="0" class="input" />
+                    </div>
+                    <div class="form-row">
+                      <label for="feeSports">Sports Fee (₹)</label>
+                      <input id="feeSports" type="number" name="sports" min="0" class="input" />
+                    </div>
+                    <div class="form-row">
+                      <label for="feeTransport">Transport Fee (₹)</label>
+                      <input id="feeTransport" type="number" name="transport" min="0" class="input" />
+                    </div>
+                    <div class="form-row">
+                      <label for="feeExam">Exam Fee (₹)</label>
+                      <input id="feeExam" type="number" name="exam" min="0" class="input" />
+                    </div>
+                    <div class="form-row">
+                      <label for="feeAnnual">Annual Charges (₹)</label>
+                      <input id="feeAnnual" type="number" name="annual" min="0" class="input" />
+                    </div>
+                  </div>
+                  <div class="form-actions" style="margin-top:12px">
+                    <button type="submit" class="btn">Save Fee Structure</button>
+                    <button type="button" id="feeCancelBtn" class="btn ghost">Clear</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <!-- Staff Management Section -->
+            <section id="staff" class="card">
+              <h4>Manage Staff</h4>
+              <p style="color:var(--muted);font-size:0.95rem;margin-bottom:12px">Manage authoritative, teaching and
+                non-teaching staff members</p>
+
+              <!-- Staff Form -->
+              <div
+                style="margin-bottom:24px;padding:16px;background:#f9fafb;border-radius:8px;border:1px solid #e2e8f0">
+                <h5 style="margin:0 0 12px;color:var(--brand)">Add/Edit Staff Member</h5>
+                <form id="staffForm" class="portal-form">
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div class="form-row">
+                      <label for="staffName">Name *</label>
+                      <input id="staffName" type="text" name="name" required class="input" placeholder="Full name" />
+                    </div>
+                    <div class="form-row">
+                      <label for="staffCategory">Category *</label>
+                      <select id="staffCategory" name="category" required class="input" onchange="updateStaffForm()">
+                        <option value="">-- Select --</option>
+                        <option value="authoritative">Authoritative Staff</option>
+                        <option value="teaching">Teaching Staff</option>
+                        <option value="non-teaching">Non-Teaching Staff</option>
+                      </select>
+                    </div>
+                    <div class="form-row" id="departmentRow" style="display:none">
+                      <label for="staffDepartment">Department *</label>
+                      <select id="staffDepartment" name="department" class="input">
+                        <option value="">-- Select Department --</option>
+                        <option value="Physics Department">Physics Department</option>
+                        <option value="Chemistry Department">Chemistry Department</option>
+                        <option value="Mathematics Department">Mathematics Department</option>
+                        <option value="Computer Department">Computer Department</option>
+                        <option value="English Department">English Department</option>
+                        <option value="Hindi Department">Hindi Department</option>
+                        <option value="Sanskrit Department">Sanskrit Department</option>
+                        <option value="Commerce Department">Commerce Department</option>
+                        <option value="Humanities Department">Humanities Department</option>
+                        <option value="Biology Department">Biology Department</option>
+                        <option value="Physical Education Department">Physical Education Department</option>
+                      </select>
+                    </div>
+                    <div class="form-row">
+                      <label for="staffPosition">Position/Designation *</label>
+                      <input id="staffPosition" type="text" name="position" required class="input"
+                        placeholder="e.g., Physics Teacher, Lab Technician, Principal, Manager" />
+                    </div>
+                    <div class="form-row">
+                      <label for="staffQualifications">Qualifications</label>
+                      <input id="staffQualifications" type="text" name="qualifications" class="input"
+                        placeholder="e.g., B.Sc, M.Sc, B.Ed" />
+                    </div>
+                    <div class="form-row">
+                      <label for="staffPhoto">Profile Photo</label>
+                      <input id="staffPhoto" type="file" name="photo" accept="image/*" class="input" />
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:8px;margin-top:12px">
+                    <button type="submit" class="btn">Save Staff Member</button>
+                    <button type="button" class="btn ghost" onclick="resetStaffForm()" style="margin-left:auto">Clear
+                      Form</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Staff List by Category -->
+              <div id="authoritativeStaffSection" style="margin-bottom:24px">
+                <h5 style="margin:16px 0 12px;color:var(--brand);display:flex;align-items:center;gap:8px">Authoritative
+                  Staff</h5>
+                <div id="authoritativeStaffContainer" style="display:grid;gap:12px"></div>
+              </div>
+
+              <div id="teachingStaffSection" style="margin-bottom:24px">
+                <h5 style="margin:16px 0 12px;color:var(--brand)">Teaching Staff</h5>
+                <div id="teachingStaffContainer" style="display:grid;gap:12px"></div>
+              </div>
+
+              <div id="nonTeachingStaffSection">
+                <h5 style="margin:16px 0 12px;color:var(--brand)">Non-Teaching Staff</h5>
+                <div id="nonTeachingStaffContainer" style="display:grid;gap:12px"></div>
+              </div>
+            </section>
+
+            <section id="mandatoryDisclosure" class="card">
+              <h4>Manage Mandatory Disclosure</h4>
+              <p style="color:var(--muted);font-size:0.95rem;margin-bottom:24px">Add and manage mandatory disclosure
+                documents and information</p>
+
+              <!-- Add new disclosure -->
+              <div
+                style="background:#f9fafb;border-radius:8px;padding:20px;margin-bottom:24px;border:2px dashed var(--brand)">
+                <div
+                  style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:12px">
+                  <div>
+                    <label for="disclosureTitle"
+                      style="display:block;font-weight:600;margin-bottom:6px;color:var(--brand)">Title *</label>
+                    <input id="disclosureTitle" type="text" placeholder="e.g., Annual Report" class="input"
+                      style="width:100%;padding:10px 12px" required>
+                  </div>
+                  <div>
+                    <label for="disclosureDescription"
+                      style="display:block;font-weight:600;margin-bottom:6px;color:var(--brand)">Description</label>
+                    <input id="disclosureDescription" type="text" placeholder="Brief description" class="input"
+                      style="width:100%;padding:10px 12px">
+                  </div>
+                  <button id="addDisclosureBtn" class="btn" type="button" style="padding:10px 20px">+ Add</button>
+                </div>
+                <div style="border:1px solid #e5e7eb;border-radius:6px;padding:12px;background:#ffffff;margin-top:12px">
+                  <label for="disclosureFile"
+                    style="display:block;font-weight:600;margin-bottom:8px;color:var(--brand)">Upload Document
+                    (Optional)</label>
+                  <input id="disclosureFile" type="file" class="input" style="width:100%;padding:8px 12px"
+                    accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.jpg,.png,.jpeg">
+                  <div style="font-size:0.85rem;color:var(--muted);margin-top:6px">
+                    Supported formats: PDF, Word, Excel, Text, Images (Max 5MB)
+                  </div>
+                  <div id="disclosureFileInfo"
+                    style="margin-top:8px;padding:8px;background:#e0f2fe;border-radius:4px;border-left:3px solid var(--brand);display:none">
+                    <span id="disclosureFileName" style="color:var(--brand);font-weight:500"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Disclosures list -->
+              <div id="disclosuresContainer" style="display:grid;gap:12px"></div>
+
+              <!-- Empty state -->
+              <div id="disclosuresEmptyState" style="text-align:center;padding:40px 20px;color:var(--muted)">
+                <p style="font-size:1.1rem;margin:0">No disclosures added yet</p>
+                <p style="margin:6px 0 0;font-size:0.9rem">Add a disclosure above to get started</p>
+              </div>
+            </section>
+
+      </section>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h5>Reach Us</h5>
+        <p>Saraswati Vidya Mandir<br>Gyankunj Vivekanand Nagar, Sultanpur (U.P)</p>
+      </div>
+      <div>
+        <h5>Important Links</h5>
+        <ul>
+          <li><a href="mandatory-disclosure.html">Mandatory Disclosure</a></li>
+          <li><a href="#">IT Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p><a href="mailto:slnsultanpur@gmail.com">Mail Us</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+
+    <script>
+      // Admin Tab Switching
+      document.addEventListener('DOMContentLoaded', () => {
+        const toolbarLinks = document.querySelectorAll('.admin-toolbar a');
+        const sections = {
+          '#upload': document.getElementById('upload'),
+          '#manage': document.getElementById('manage'),
+          '#slides': document.getElementById('slides'),
+          '#uploads': document.getElementById('uploads'),
+          '#booklist': document.getElementById('booklist'),
+          '#admissions': document.getElementById('admissions'),
+          '#feeStructure': document.getElementById('feeStructure'),
+          '#staff': document.getElementById('staff'),
+          '#mandatoryDisclosure': document.getElementById('mandatoryDisclosure')
+        };
+
+        function switchTab(targetId) {
+          // Hide all sections
+          Object.values(sections).forEach(section => {
+            if (section) section.style.display = 'none';
+          });
+
+          // Show target section
+          const targetSection = sections[targetId];
+          if (targetSection) {
+            targetSection.style.display = 'block';
+          }
+
+          // Update active link and aria-current
+          toolbarLinks.forEach(l => {
+            l.classList.remove('active');
+            l.removeAttribute('aria-current');
+          });
+          const activeLink = document.querySelector(`.admin-toolbar a[href="${targetId}"]`);
+          if (activeLink) {
+            activeLink.classList.add('active');
+            activeLink.setAttribute('aria-current', 'page');
+          }
+        }
+
+        toolbarLinks.forEach(link => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href');
+            switchTab(targetId);
+          });
+        });
+      });
+
+      // Admin login and upload integration (duplicate logic moved from index.html)
+      const loginForm = document.getElementById('loginForm');
+      const loginMessage = document.getElementById('loginMessage');
+      const loginBox = document.getElementById('loginBox');
+      const adminPanel = document.getElementById('adminPanel');
+      const topLogout = document.getElementById('topLogout');
+      const uploadForm = document.getElementById('uploadForm');
+      const slideUploadForm = document.getElementById('slideUploadForm');
+      const slidesList = document.getElementById('slidesList');
+      const uploadsList = document.getElementById('uploadsList');
+      const manageList = document.getElementById('manageList');
+      const uploadFile = document.getElementById('uploadFile');
+      const uploadPreview = document.getElementById('uploadPreview');
+      const uploadLogoutBtn = document.getElementById('uploadLogoutBtn');
+      // Fallback loader helpers in case external script hasn't executed yet
+      if (typeof window.showLoader !== 'function') {
+        window.showLoader = function (message = 'Loading') {
+          let g = document.getElementById('globalLoader');
+          if (!g) {
+            g = document.createElement('div'); g.id = 'globalLoader'; g.className = 'show';
+            const box = document.createElement('div'); box.className = 'loader-box';
+            const s = document.createElement('span'); s.className = 'spinner';
+            const msg = document.createElement('div'); msg.className = 'loader-msg'; msg.textContent = message;
+            box.appendChild(s); box.appendChild(msg); g.appendChild(box);
+            document.body.appendChild(g);
+          } else { g.classList.add('show'); const msgEl = g.querySelector('.loader-msg'); if (msgEl) msgEl.textContent = message; }
+          g.setAttribute('aria-hidden', 'false');
+        };
+        window.hideLoader = function () { const g = document.getElementById('globalLoader'); if (g) { g.classList.remove('show'); g.setAttribute('aria-hidden', 'true'); } };
+        window.insertInlineSpinner = function (container) { if (!container) return null; const sp = document.createElement('span'); sp.className = 'inline-spinner'; container.appendChild(sp); return sp; };
+        window.removeInlineSpinner = function (sp) { try { sp && sp.parentNode && sp.parentNode.removeChild(sp); } catch (e) { } };
+      }
+      const panelLogoutBtn = document.getElementById('panelLogoutBtn');
+
+      // Show/Hide password toggle
+      (function () {
+        const pwInput = document.getElementById('password');
+        const btn = document.querySelector('.pw-toggle');
+        if (!pwInput || !btn) return;
+        btn.addEventListener('click', () => {
+          const hidden = pwInput.type === 'password';
+          pwInput.type = hidden ? 'text' : 'password';
+          btn.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
+          btn.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+          btn.classList.toggle('showing', hidden);
+          pwInput.focus();
+        });
+      })();
+
+      function clearPreview(container) {
+        if (!container) return;
+        if (container.dataset && container.dataset.url) { try { URL.revokeObjectURL(container.dataset.url); } catch (e) { } delete container.dataset.url; }
+        container.innerHTML = '';
+        container.style.display = 'none';
+      }
+
+      function showFilePreview(file, container) {
+        clearPreview(container);
+        if (!file) return;
+        container.style.display = 'block';
+        const type = (file.type || '').toLowerCase();
+        if (type.startsWith('image/')) {
+          const url = URL.createObjectURL(file); container.dataset.url = url;
+          const img = document.createElement('img'); img.src = url; img.alt = file.name; img.style.maxWidth = '220px'; img.style.maxHeight = '120px'; img.style.objectFit = 'cover';
+          const meta = document.createElement('div'); meta.textContent = file.name + ' (' + Math.round(file.size / 1024) + ' KB)'; meta.style.marginTop = '6px';
+          container.appendChild(img); container.appendChild(meta);
+          return;
+        }
+        if (type === 'application/pdf') {
+          const url = URL.createObjectURL(file); container.dataset.url = url;
+          const sp = insertInlineSpinner(container);
+          const iframe = document.createElement('iframe'); iframe.src = url; iframe.style.width = '100%'; iframe.style.height = '240px'; iframe.title = file.name;
+          iframe.addEventListener('load', () => { removeInlineSpinner(sp); });
+          container.appendChild(iframe);
+          const meta = document.createElement('div'); meta.textContent = file.name + ' (' + Math.round(file.size / 1024) + ' KB)'; meta.style.marginTop = '6px'; container.appendChild(meta);
+          return;
+        }
+        const meta = document.createElement('div'); meta.textContent = file.name + ' (' + Math.round(file.size / 1024) + ' KB)'; container.appendChild(meta);
+      }
+
+      function showPreviewFromURL(url, fileType, container) {
+        clearPreview(container); if (!container) return; container.style.display = 'block';
+        const t = (fileType || '').toLowerCase();
+        if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'].includes(t)) {
+          const img = document.createElement('img'); img.src = url; img.alt = 'preview'; img.style.maxWidth = '220px'; img.style.maxHeight = '120px'; img.style.objectFit = 'cover'; container.appendChild(img);
+        } else if (t === 'pdf') {
+          const iframe = document.createElement('iframe'); iframe.src = url; iframe.style.width = '100%'; iframe.style.height = '200px'; container.appendChild(iframe);
+        } else {
+          const a = document.createElement('a'); a.href = url; a.textContent = 'Open file'; a.target = '_blank'; container.appendChild(a);
+        }
+      }
+
+      function showFileViewer(url, fileType, filename) {
+        const modal = document.getElementById('fileViewerModal');
+        const content = document.getElementById('fileViewerContent');
+        const title = document.getElementById('fileViewerTitle');
+        const downloadBtn = document.getElementById('fileViewerDownload');
+
+        content.innerHTML = '';
+        title.textContent = filename || 'File Preview';
+        downloadBtn.href = url;
+        downloadBtn.download = filename || 'file';
+
+        const t = (fileType || '').toLowerCase();
+
+        // Handle image files
+        if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'].includes(t)) {
+          const img = document.createElement('img');
+          img.src = url;
+          img.alt = filename || 'preview';
+          img.style.maxWidth = '100%';
+          img.style.maxHeight = '100%';
+          img.style.objectFit = 'contain';
+          content.appendChild(img);
+        }
+        // Handle PDF files
+        else if (t === 'pdf') {
+          const iframe = document.createElement('iframe');
+          iframe.src = url;
+          iframe.style.width = '100%';
+          iframe.style.height = '100%';
+          iframe.style.border = 'none';
+          iframe.title = filename || 'PDF Preview';
+          content.appendChild(iframe);
+        }
+        // Handle text files
+        else if (['txt', 'md', 'text'].includes(t)) {
+          fetch(url)
+            .then(r => r.text())
+            .then(text => {
+              const pre = document.createElement('pre');
+              pre.style.width = '100%';
+              pre.style.padding = '16px';
+              pre.style.overflowX = 'auto';
+              pre.style.whiteSpace = 'pre-wrap';
+              pre.style.wordWrap = 'break-word';
+              pre.textContent = text;
+              content.innerHTML = '';
+              content.appendChild(pre);
+            })
+            .catch(e => {
+              content.innerHTML = '<p style="color:#d32f2f">Unable to load file content</p>';
+            });
+        }
+        // Fallback for unsupported types
+        else {
+          const div = document.createElement('div');
+          div.style.textAlign = 'center';
+          div.style.padding = '40px';
+          const p1 = document.createElement('p');
+          p1.textContent = 'Preview not available for this file type.';
+          p1.style.marginBottom = '16px';
+          const p2 = document.createElement('p');
+          const a = document.createElement('a');
+          a.href = url;
+          a.textContent = 'Click here to open in a new tab';
+          a.target = '_blank';
+          a.style.color = 'var(--brand)';
+          a.style.textDecoration = 'underline';
+          p2.appendChild(a);
+          div.appendChild(p1);
+          div.appendChild(p2);
+          content.appendChild(div);
+        }
+
+        modal.style.display = 'flex';
+      }
+
+      function closeFileViewer() {
+        document.getElementById('fileViewerModal').style.display = 'none';
+      }
+
+      uploadFile && uploadFile.addEventListener('change', () => showFilePreview(uploadFile.files[0], uploadPreview));
+
+      function token() { return localStorage.getItem('svm_token'); }
+      function setToken(t) { localStorage.setItem('svm_token', t); }
+      function clearToken() { localStorage.removeItem('svm_token'); }
+
+      async function tryAutoLogin() {
+        const t = token();
+        if (t) {
+          // Verify token is still valid by testing with a simple API call
+          try {
+            const res = await fetch('/api/admin/announcements', {
+              headers: { 'Authorization': 'Bearer ' + t },
+              method: 'GET'
+            });
+            if (res.ok) {
+              showAdminArea(true);
+            } else {
+              // Token invalid, clear it
+              clearToken();
+              showAdminArea(false);
+            }
+          } catch (e) {
+            // Network error, assume not authenticated
+            clearToken();
+            showAdminArea(false);
+          }
+        }
+      }
+
+      function showAdminArea(authed) {
+        if (authed) {
+          loginBox.style.display = 'none';
+          adminPanel.style.display = 'block';
+          loadManageList(); loadSlides(); loadUploads(); loadStaff();
+          if (topLogout) { topLogout.style.display = 'inline-block'; topLogout.setAttribute('aria-hidden', 'false'); }
+          if (uploadLogoutBtn) { uploadLogoutBtn.style.display = 'inline-block'; uploadLogoutBtn.setAttribute('aria-hidden', 'false'); }
+          if (panelLogoutBtn) { panelLogoutBtn.style.display = 'inline-block'; panelLogoutBtn.setAttribute('aria-hidden', 'false'); }
+        }
+        else {
+          loginBox.style.display = 'block';
+          adminPanel.style.display = 'none';
+          if (topLogout) { topLogout.style.display = 'none'; topLogout.setAttribute('aria-hidden', 'true'); }
+          if (uploadLogoutBtn) { uploadLogoutBtn.style.display = 'none'; uploadLogoutBtn.setAttribute('aria-hidden', 'true'); }
+          if (panelLogoutBtn) { panelLogoutBtn.style.display = 'none'; panelLogoutBtn.setAttribute('aria-hidden', 'true'); }
+        }
+      }
+
+      async function loadManageList() {
+        try {
+          showLoader('Loading announcements...');
+          const res = await fetch('/api/announcements');
+          const data = await res.json();
+          hideLoader();
+          manageList.innerHTML = '';
+          for (const n of data) {
+            const li = document.createElement('li');
+            li.style.display = 'flex'; li.style.alignItems = 'center'; li.style.gap = '10px';
+            // small preview or file-link
+            const previewWrap = document.createElement('div'); previewWrap.className = 'manage-preview'; previewWrap.style.minWidth = '120px'; previewWrap.style.minHeight = '64px'; previewWrap.style.display = 'flex'; previewWrap.style.alignItems = 'center';
+            if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'].includes((n.fileType || '').toLowerCase())) {
+              const img = document.createElement('img'); img.src = n.url; img.alt = n.title || 'file'; img.style.width = '120px'; img.style.height = '64px'; img.style.objectFit = 'cover'; img.style.borderRadius = '6px'; previewWrap.appendChild(img);
+            } else {
+              const a = document.createElement('a'); a.href = n.url; a.textContent = n.fileType ? n.fileType.toUpperCase() : 'FILE'; a.target = '_blank'; a.className = 'download'; previewWrap.appendChild(a);
+            }
+            // view button
+            const view = document.createElement('button'); view.textContent = 'View'; view.className = 'btn small ghost'; view.addEventListener('click', () => showFileViewer(n.url, n.fileType, n.title));
+            const meta = document.createElement('span'); meta.textContent = `${new Date(n.date).toISOString().split('T')[0]} - `; meta.className = 'date';
+            const titleSpan = document.createElement('span'); titleSpan.textContent = n.title; titleSpan.className = 'title';
+            const edit = document.createElement('button'); edit.textContent = 'Edit'; edit.className = 'btn small edit';
+            const del = document.createElement('button'); del.textContent = 'Delete'; del.className = 'btn small delete';
+            edit.addEventListener('click', () => enterEditMode(li, n));
+            del.addEventListener('click', async () => {
+              if (!confirm('Delete this announcement?')) return;
+              const tokenVal = token();
+              showLoader('Deleting...');
+              const resp = await fetch(`/api/admin/announcements/${n.id}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + tokenVal } });
+              hideLoader();
+              if (resp.ok) { loadManageList(); alert('Deleted'); } else alert('Delete failed');
+            });
+            li.appendChild(previewWrap);
+            li.appendChild(meta); li.appendChild(titleSpan); li.appendChild(edit); li.appendChild(del);
+            manageList.appendChild(li);
+          }
+
+        } catch (e) { console.error(e); }
+      }
+
+      function enterEditMode(listItem, notice) {
+        // Build a small form inline
+        const form = document.createElement('form'); form.style.display = 'inline-flex'; form.style.gap = '8px';
+        const titleInput = document.createElement('input'); titleInput.type = 'text'; titleInput.name = 'title'; titleInput.value = notice.title; titleInput.placeholder = 'Title'; titleInput.className = 'input';
+        const cat = document.createElement('select'); cat.name = 'category';['Syllabus', 'Circulars', 'Time Table', 'Results', 'Uncategorized'].forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; if (v === notice.category) o.selected = true; cat.appendChild(o); }); cat.className = 'input';
+        const fileInput = document.createElement('input'); fileInput.type = 'file'; fileInput.name = 'file'; fileInput.className = 'input';
+        const filePreview = document.createElement('div'); filePreview.className = 'file-preview'; filePreview.style.display = 'inline-block'; filePreview.style.marginLeft = '8px';
+        const save = document.createElement('button'); save.textContent = 'Save'; save.type = 'submit'; save.className = 'btn small';
+        const cancel = document.createElement('button'); cancel.textContent = 'Cancel'; cancel.type = 'button'; cancel.className = 'btn ghost small';
+        form.appendChild(titleInput); form.appendChild(cat); form.appendChild(fileInput); form.appendChild(filePreview); form.appendChild(save); form.appendChild(cancel);
+        // show existing file preview
+        if (notice && notice.filename) showPreviewFromURL(`/uploads/${encodeURIComponent(notice.filename)}`, notice.fileType, filePreview);
+        fileInput.addEventListener('change', () => showFilePreview(fileInput.files[0], filePreview));
+        // replace listItem contents
+        listItem.innerHTML = ''; listItem.appendChild(form);
+        cancel.addEventListener('click', () => loadManageList());
+        form.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const fd = new FormData(); fd.append('title', titleInput.value); fd.append('category', cat.value); if (fileInput.files[0]) fd.append('file', fileInput.files[0]);
+          try {
+            showLoader('Updating...');
+            const resp = await fetch(`/api/admin/announcements/${notice.id}`, { method: 'PUT', headers: { 'Authorization': 'Bearer ' + token() }, body: fd });
+            hideLoader();
+            if (resp.ok) { alert('Updated'); loadManageList(); } else { alert('Update failed'); }
+          } catch (e) { hideLoader(); alert('Update failed'); }
+        });
+      }
+
+      loginForm && loginForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        loginMessage.textContent = '';
+        const fd = new FormData(loginForm);
+        const body = { username: fd.get('username'), password: fd.get('password') };
+        try {
+          console.log('[LOGIN] Attempting to login, URL:', window.location.origin + '/api/admin/login');
+          const res = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+          console.log('[LOGIN] Response status:', res.status);
+          if (res.ok) { const json = await res.json(); setToken(json.token); showAdminArea(true); console.log('[LOGIN] Success'); }
+          else {
+            const errText = await res.text();
+            console.log('[LOGIN] Failed with status', res.status, ':', errText);
+            loginMessage.textContent = 'Invalid credentials (Status: ' + res.status + ')';
+          }
+        } catch (e) {
+          console.error('[LOGIN] Network error:', e.message, 'URL:', window.location.href);
+          loginMessage.textContent = 'Request failed: ' + e.message + '. Check console (F12) for details.';
+        }
+      });
+
+      topLogout && topLogout.addEventListener('click', (e) => { e.preventDefault(); clearToken(); showAdminArea(false); });
+      uploadLogoutBtn && uploadLogoutBtn.addEventListener('click', (e) => { e.preventDefault(); clearToken(); showAdminArea(false); });
+      panelLogoutBtn && panelLogoutBtn.addEventListener('click', (e) => { e.preventDefault(); clearToken(); showAdminArea(false); });
+
+      uploadForm && uploadForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const tokenVal = token();
+        if (!tokenVal) return alert('You must login first');
+        const formData = new FormData(uploadForm);
+        try {
+          showLoader('Uploading...');
+          const res = await fetch('/api/admin/announcements', { method: 'POST', headers: { 'Authorization': 'Bearer ' + tokenVal }, body: formData });
+          if (!res.ok) { alert('Upload failed'); return; }
+          hideLoader();
+          alert('Uploaded');
+          uploadForm.reset();
+          clearPreview(uploadPreview);
+          loadManageList();
+        } catch (e) { alert('Upload failed'); }
+      });
+
+      // Slides
+      async function loadSlides() {
+        try {
+          showLoader('Loading slides...');
+          const tokenVal = token();
+          if (!tokenVal) {
+            slidesList.innerHTML = '<li style="color: red;">Not authenticated. Please login.</li>';
+            hideLoader();
+            return;
+          }
+          const res = await fetch('/api/admin/mainpage-images', { headers: { 'Authorization': 'Bearer ' + tokenVal } });
+          if (res.status === 401) {
+            console.error('[SLIDES] 401 Unauthorized - Token may be invalid or expired');
+            clearToken();
+            slidesList.innerHTML = '<li style="color: red;">Session expired. Please login again.</li>';
+            showAdminArea(false);
+            hideLoader();
+            return;
+          }
+          if (!res.ok) {
+            console.error('[SLIDES] Failed to load:', res.status);
+            slidesList.innerHTML = '<li>Failed to load slides (Status: ' + res.status + ')</li>';
+            hideLoader();
+            return;
+          }
+          const list = await res.json(); slidesList.innerHTML = '';
+          hideLoader();
+          for (const s of list) {
+            const li = document.createElement('li');
+            const img = document.createElement('img'); img.src = s.url; img.alt = s.alt || s.name; img.style.width = '120px'; img.style.height = '60px'; img.style.objectFit = 'cover'; img.style.marginRight = '8px';
+            const title = document.createElement('span'); title.textContent = s.name || s.alt;
+            const edit = document.createElement('button'); edit.textContent = 'Edit'; edit.className = 'btn small edit';
+            const del = document.createElement('button'); del.textContent = 'Delete'; del.className = 'btn small delete';
+            edit.addEventListener('click', () => enterEditSlide(li, s));
+            del.addEventListener('click', async () => {
+              if (!confirm('Delete this slide?')) return; const resp = await fetch(`/api/admin/mainpage-images/${s.id}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token() } }); if (resp.ok) { loadSlides(); } else alert('Delete failed');
+            });
+            li.appendChild(img); li.appendChild(title); li.appendChild(edit); li.appendChild(del); slidesList.appendChild(li);
+          }
+        } catch (e) {
+          console.error('[SLIDES] Error:', e);
+          slidesList.innerHTML = '<li style="color: red;">Error loading slides: ' + e.message + '</li>';
+          hideLoader();
+        }
+      }
+
+      function enterEditSlide(listItem, slide) {
+        const form = document.createElement('form'); form.style.display = 'inline-flex'; form.style.gap = '8px';
+        const name = document.createElement('input'); name.type = 'text'; name.name = 'name'; name.value = slide.name; name.className = 'input';
+        const alt = document.createElement('input'); alt.type = 'text'; alt.name = 'alt'; alt.value = slide.alt || ''; alt.className = 'input';
+        const file = document.createElement('input'); file.type = 'file'; file.name = 'file'; file.accept = 'image/*'; file.className = 'input';
+        const save = document.createElement('button'); save.type = 'submit'; save.textContent = 'Save'; save.className = 'btn small';
+        const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Cancel'; cancel.className = 'btn ghost small';
+        form.appendChild(name); form.appendChild(alt); form.appendChild(file); form.appendChild(save); form.appendChild(cancel);
+        listItem.innerHTML = ''; listItem.appendChild(form);
+        cancel.addEventListener('click', () => loadSlides());
+        form.addEventListener('submit', async ev => { ev.preventDefault(); const fd = new FormData(); fd.append('name', name.value); fd.append('alt', alt.value); if (file.files[0]) fd.append('file', file.files[0]); try { showLoader('Updating slide...'); const resp = await fetch(`/api/admin/mainpage-images/${slide.id}`, { method: 'PUT', headers: { 'Authorization': 'Bearer ' + token() }, body: fd }); hideLoader(); if (resp.ok) { loadSlides(); } else alert('Update failed'); } catch (e) { hideLoader(); alert('Update failed'); } });
+      }
+
+      slideUploadForm && slideUploadForm.addEventListener('submit', async e => {
+        e.preventDefault(); const tokenVal = token(); const fd = new FormData(slideUploadForm); try { showLoader('Uploading slide...'); const res = await fetch('/api/admin/mainpage-images', { method: 'POST', headers: { 'Authorization': 'Bearer ' + tokenVal }, body: fd }); hideLoader(); if (!res.ok) { alert('Slide upload failed'); return; } slideUploadForm.reset(); loadSlides(); } catch (e) { hideLoader(); alert('Upload failed'); }
+      });
+
+      // Uploads
+      async function loadUploads() {
+        try {
+          showLoader('Loading uploads...');
+          const tokenVal = token();
+          if (!tokenVal) {
+            uploadsList.innerHTML = '<li style="color: red;">Not authenticated. Please login.</li>';
+            hideLoader();
+            return;
+          }
+          const res = await fetch('/api/admin/uploads', { headers: { 'Authorization': 'Bearer ' + tokenVal } });
+          if (res.status === 401) {
+            console.error('[UPLOADS] 401 Unauthorized - Token may be invalid or expired');
+            clearToken();
+            uploadsList.innerHTML = '<li style="color: red;">Session expired. Please login again.</li>';
+            showAdminArea(false);
+            hideLoader();
+            return;
+          }
+          if (!res.ok) {
+            console.error('[UPLOADS] Failed to load:', res.status, res.statusText);
+            uploadsList.innerHTML = '<li>Failed to load uploads (Status: ' + res.status + ')</li>';
+            hideLoader();
+            return;
+          }
+          const list = await res.json(); uploadsList.innerHTML = '';
+          for (const u of list) { const li = document.createElement('li'); const a = document.createElement('a'); a.href = u.url; a.textContent = u.filename; a.target = '_blank'; const view = document.createElement('button'); view.textContent = 'View'; view.className = 'btn small ghost'; view.addEventListener('click', () => showFileViewer(u.url, (u.filename || '').split('.').pop(), u.filename)); const del = document.createElement('button'); del.textContent = 'Delete'; del.className = 'btn small delete'; del.addEventListener('click', async () => { if (!confirm('Delete this upload?')) return; try { showLoader('Deleting upload...'); const resp = await fetch(`/api/admin/uploads/${encodeURIComponent(u.filename)}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token() } }); hideLoader(); if (resp.ok) { loadUploads(); loadManageList(); } else alert('Delete failed'); } catch (e) { hideLoader(); alert('Delete failed'); } }); li.appendChild(a); li.appendChild(document.createTextNode(' ' + (u.size ? `${u.size} bytes` : ''))); li.appendChild(view); li.appendChild(del); uploadsList.appendChild(li); }
+          hideLoader();
+        } catch (e) {
+          console.error('[UPLOADS] Error:', e);
+          uploadsList.innerHTML = '<li style="color: red;">Error loading uploads: ' + e.message + '</li>';
+          hideLoader();
+        }
+      }
+
+      tryAutoLogin();
+
+      // Booklist Management
+      const classesContainer = document.getElementById('classesContainer');
+      const selectClassName = document.getElementById('selectClassName');
+      const selectStream = document.getElementById('selectStream');
+      const streamSelectDiv = document.getElementById('streamSelectDiv');
+      const addClassBtn = document.getElementById('addClassBtn');
+      const booklistEmptyState = document.getElementById('booklistEmptyState');
+
+      // Show/hide stream selector based on class selection
+      selectClassName.addEventListener('change', () => {
+        const selectedClass = selectClassName.value;
+        if (selectedClass === 'Class 11' || selectedClass === 'Class 12') {
+          streamSelectDiv.style.display = 'block';
+        } else {
+          streamSelectDiv.style.display = 'none';
+          selectStream.value = '';
+        }
+      });
+
+      async function loadBooklist() {
+        try {
+          showLoader('Loading booklist...');
+          const tokenVal = token();
+          const res = await fetch('/api/admin/booklist', { headers: { 'Authorization': 'Bearer ' + tokenVal } });
+          if (!res.ok) { classesContainer.innerHTML = '<p style="color:red">Failed to load booklist</p>'; return; }
+          const booklist = await res.json();
+          hideLoader();
+          renderBooklist(booklist);
+        } catch (e) { console.error(e); classesContainer.innerHTML = '<p style="color:red">Error loading booklist</p>'; hideLoader(); }
+      }
+
+      function renderBooklist(booklist) {
+        classesContainer.innerHTML = '';
+        const streams = ['PCM', 'PCB', 'Commerce', 'Humanities'];
+
+        if (!booklist || booklist.length === 0) {
+          booklistEmptyState.style.display = 'block';
+          return;
+        }
+        booklistEmptyState.style.display = 'none';
+
+        for (const classItem of booklist) {
+          const classDiv = document.createElement('div');
+          classDiv.style.cssText = 'border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;background:#fff';
+
+          // Class Header
+          const classHeader = document.createElement('div');
+          classHeader.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--brand)';
+
+          const classTitle = document.createElement('h4');
+          classTitle.style.cssText = 'margin:0;color:var(--brand);font-size:1.1rem';
+          classTitle.innerHTML = `${classItem.name}${(classItem.name === 'Class 11' || classItem.name === 'Class 12') ? ' <span style="font-size:0.85rem;color:#999">(with Streams)</span>' : ''}`;
+          classHeader.appendChild(classTitle);
+
+          const delBtn = document.createElement('button');
+          delBtn.textContent = 'Delete Class';
+          delBtn.className = 'btn delete';
+          delBtn.style.cssText = 'padding:8px 12px;font-size:0.9rem';
+          delBtn.addEventListener('click', async () => {
+            if (!confirm(`Delete "${classItem.name}" and all its books?`)) return;
+            try {
+              showLoader('Deleting...');
+              const resp = await fetch(`/api/admin/booklist/${encodeURIComponent(classItem.name)}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token() } });
+              hideLoader();
+              if (resp.ok) { loadBooklist(); } else alert('Delete failed');
+            } catch (e) { hideLoader(); alert('Delete failed'); }
+          });
+          classHeader.appendChild(delBtn);
+          classDiv.appendChild(classHeader);
+
+          // Check if class has streams
+          const hasStreams = classItem.name === 'Class 11' || classItem.name === 'Class 12';
+
+          if (hasStreams) {
+            // Render by streams
+            const subjectsList = document.createElement('div');
+
+            for (const stream of streams) {
+              const streamDiv = document.createElement('div');
+              streamDiv.style.cssText = 'margin-bottom:16px;padding:12px;background:#f0f4ff;border-radius:6px;border-left:4px solid var(--brand)';
+
+              const streamTitle = document.createElement('h5');
+              streamTitle.style.cssText = 'margin:0 0 12px;color:var(--brand);font-weight:600';
+              streamTitle.textContent = `${stream}`;
+              streamDiv.appendChild(streamTitle);
+
+              const streamSubjectsDiv = document.createElement('div');
+              streamSubjectsDiv.style.cssText = 'display:grid;gap:12px';
+
+              // Filter subjects for this stream
+              const streamSubjects = (classItem.subjects || []).filter(s => !s.stream || s.stream === stream);
+
+              if (streamSubjects.length === 0) {
+                const noSubjectsMsg = document.createElement('p');
+                noSubjectsMsg.style.cssText = 'margin:8px 0;color:#999;font-size:0.9rem';
+                noSubjectsMsg.textContent = 'No subjects added yet';
+                streamSubjectsDiv.appendChild(noSubjectsMsg);
+              }
+
+              for (const subject of streamSubjects) {
+                const subjectDiv = document.createElement('div');
+                subjectDiv.style.cssText = 'border:1px solid #ddd;border-radius:6px;padding:12px;background:#fafbfc';
+
+                const subjectHeader = document.createElement('div');
+                subjectHeader.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:12px';
+
+                const subjectName = document.createElement('strong');
+                subjectName.style.cssText = 'color:#333;font-size:0.95rem';
+                subjectName.textContent = `📖 ${subject.name}`;
+                subjectHeader.appendChild(subjectName);
+
+                const delSubBtn = document.createElement('button');
+                delSubBtn.textContent = 'Delete';
+                delSubBtn.className = 'btn ghost';
+                delSubBtn.style.cssText = 'padding:6px 10px;font-size:0.85rem';
+                delSubBtn.addEventListener('click', async () => {
+                  if (!confirm(`Delete "${subject.name}"?`)) return;
+                  try {
+                    showLoader('Deleting...');
+                    const resp = await fetch(`/api/admin/booklist/${encodeURIComponent(classItem.name)}/${encodeURIComponent(subject.name)}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token() } });
+                    hideLoader();
+                    if (resp.ok) { loadBooklist(); } else alert('Delete failed');
+                  } catch (e) { hideLoader(); alert('Delete failed'); }
+                });
+                subjectHeader.appendChild(delSubBtn);
+                subjectDiv.appendChild(subjectHeader);
+
+                // Books list
+                if ((subject.books || []).length > 0) {
+                  const booksList = document.createElement('ul');
+                  booksList.style.cssText = 'list-style:none;padding:0;margin:0 0 12px;border-top:1px solid #eee;padding-top:12px';
+                  for (const book of subject.books) {
+                    const li = document.createElement('li');
+                    li.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:0.9rem;border-bottom:1px solid #f0f0f0';
+
+                    const bookInfo = document.createElement('span');
+                    bookInfo.innerHTML = `<span style="color:#666;font-size:0.85rem;background:#e8eef7;padding:2px 6px;border-radius:3px;margin-right:8px">${book.type}</span><span style="color:#333">${book.title}</span>`;
+                    li.appendChild(bookInfo);
+
+                    const delBookBtn = document.createElement('button');
+                    delBookBtn.textContent = '✕';
+                    delBookBtn.className = 'btn ghost';
+                    delBookBtn.style.cssText = 'padding:4px 8px;font-size:0.9rem;color:#d32f2f';
+                    delBookBtn.addEventListener('click', async () => {
+                      if (!confirm(`Remove "${book.title}"?`)) return;
+                      try {
+                        showLoader('Removing...');
+                        const resp = await fetch(`/api/admin/booklist/${encodeURIComponent(classItem.name)}/${encodeURIComponent(subject.name)}/${encodeURIComponent(book.title)}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token() } });
+                        hideLoader();
+                        if (resp.ok) { loadBooklist(); } else alert('Remove failed');
+                      } catch (e) { hideLoader(); alert('Remove failed'); }
+                    });
+                    li.appendChild(delBookBtn);
+                    booksList.appendChild(li);
+                  }
+                  subjectDiv.appendChild(booksList);
+                }
+
+                // Add book form
+                const addBookForm = document.createElement('form');
+                addBookForm.style.cssText = 'display:grid;grid-template-columns:1fr 2fr auto;gap:8px;align-items:end';
+                addBookForm.onsubmit = e => e.preventDefault();
+
+                const typeSelect = document.createElement('select');
+                typeSelect.className = 'input';
+                typeSelect.style.cssText = 'padding:6px 8px;font-size:0.9rem';
+                ['Complimentary', 'Supplementary', 'Grammar', 'Novel', 'Reference', 'Other'].forEach(t => {
+                  const opt = document.createElement('option');
+                  opt.value = t;
+                  opt.textContent = t;
+                  typeSelect.appendChild(opt);
+                });
+
+                const titleInput = document.createElement('input');
+                titleInput.type = 'text';
+                titleInput.placeholder = 'Book title...';
+                titleInput.className = 'input';
+                titleInput.style.cssText = 'padding:6px 8px;font-size:0.9rem';
+
+                const addBookBtn = document.createElement('button');
+                addBookBtn.type = 'button';
+                addBookBtn.textContent = '➕';
+                addBookBtn.className = 'btn';
+                addBookBtn.style.cssText = 'padding:6px 12px;font-size:0.9rem';
+                addBookBtn.addEventListener('click', async () => {
+                  const bookType = typeSelect.value;
+                  const bookTitle = titleInput.value.trim();
+                  if (!bookTitle) { alert('Enter book title'); return; }
+                  try {
+                    showLoader('Adding book...');
+                    const resp = await fetch(`/api/admin/booklist/${encodeURIComponent(classItem.name)}/${encodeURIComponent(subject.name)}`, {
+                      method: 'POST',
+                      headers: { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ type: bookType, title: bookTitle })
+                    });
+                    hideLoader();
+                    if (resp.ok) { loadBooklist(); titleInput.value = ''; } else alert('Add failed');
+                  } catch (e) { hideLoader(); alert('Add failed'); }
+                });
+
+                addBookForm.appendChild(typeSelect);
+                addBookForm.appendChild(titleInput);
+                addBookForm.appendChild(addBookBtn);
+                subjectDiv.appendChild(addBookForm);
+                streamSubjectsDiv.appendChild(subjectDiv);
+              }
+
+              // Add subject form for stream
+              const addSubForm = document.createElement('form');
+              addSubForm.style.cssText = 'display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;border-top:1px solid rgba(0,0,0,0.1);padding-top:12px;margin-top:12px';
+              addSubForm.onsubmit = e => e.preventDefault();
+
+              const subInput = document.createElement('input');
+              subInput.type = 'text';
+              subInput.placeholder = 'Subject Name';
+              subInput.className = 'input';
+              subInput.style.cssText = 'padding:6px 8px;font-size:0.9rem';
+
+              const addSubBtn = document.createElement('button');
+              addSubBtn.type = 'button';
+              addSubBtn.textContent = '➕ Subject';
+              addSubBtn.className = 'btn';
+              addSubBtn.style.cssText = 'padding:6px 12px;font-size:0.9rem;white-space:nowrap';
+              addSubBtn.addEventListener('click', async () => {
+                const subName = subInput.value.trim();
+                if (!subName) { alert('Enter subject name'); return; }
+                try {
+                  showLoader('Adding subject...');
+                  const resp = await fetch(`/api/admin/booklist/${encodeURIComponent(classItem.name)}`, {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ subjectName: subName, stream: stream })
+                  });
+                  hideLoader();
+                  if (resp.ok) { loadBooklist(); subInput.value = ''; } else alert('Add failed');
+                } catch (e) { hideLoader(); alert('Add failed'); }
+              });
+
+              addSubForm.appendChild(subInput);
+              addSubForm.appendChild(addSubBtn);
+              streamSubjectsDiv.appendChild(addSubForm);
+
+              streamDiv.appendChild(streamSubjectsDiv);
+              subjectsList.appendChild(streamDiv);
+            }
+            classDiv.appendChild(subjectsList);
+          } else {
+            // Regular subjects list for other classes
+            const subjectsList = document.createElement('div');
+            subjectsList.style.cssText = 'display:grid;gap:12px';
+
+            if ((classItem.subjects || []).length === 0) {
+              const noSubjectsMsg = document.createElement('p');
+              noSubjectsMsg.style.cssText = 'margin:8px 0;color:#999;font-size:0.9rem';
+              noSubjectsMsg.textContent = 'No subjects added yet';
+              subjectsList.appendChild(noSubjectsMsg);
+            }
+
+            for (const subject of (classItem.subjects || [])) {
+              const subjectDiv = document.createElement('div');
+              subjectDiv.style.cssText = 'border:1px solid #ddd;border-radius:6px;padding:12px;background:#fafbfc';
+
+              const subjectHeader = document.createElement('div');
+              subjectHeader.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:12px';
+
+              const subjectName = document.createElement('strong');
+              subjectName.style.cssText = 'color:#333;font-size:0.95rem';
+              subjectName.textContent = `📖 ${subject.name}`;
+              subjectHeader.appendChild(subjectName);
+
+              const delSubBtn = document.createElement('button');
+              delSubBtn.textContent = 'Delete';
+              delSubBtn.className = 'btn ghost';
+              delSubBtn.style.cssText = 'padding:6px 10px;font-size:0.85rem';
+              delSubBtn.addEventListener('click', async () => {
+                if (!confirm(`Delete subject "${subject.name}"?`)) return;
+                try {
+                  showLoader('Deleting...');
+                  const resp = await fetch(`/api/admin/booklist/${encodeURIComponent(classItem.name)}/${encodeURIComponent(subject.name)}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token() } });
+                  hideLoader();
+                  if (resp.ok) { loadBooklist(); } else alert('Delete failed');
+                } catch (e) { hideLoader(); alert('Delete failed'); }
+              });
+              subjectHeader.appendChild(delSubBtn);
+              subjectDiv.appendChild(subjectHeader);
+
+              // Books list
+              if ((subject.books || []).length > 0) {
+                const booksList = document.createElement('ul');
+                booksList.style.cssText = 'list-style:none;padding:0;margin:0 0 12px;border-top:1px solid #eee;padding-top:12px';
+                for (const book of subject.books) {
+                  const li = document.createElement('li');
+                  li.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:0.9rem;border-bottom:1px solid #f0f0f0';
+
+                  const bookInfo = document.createElement('span');
+                  bookInfo.innerHTML = `<span style="color:#666;font-size:0.85rem;background:#e8eef7;padding:2px 6px;border-radius:3px;margin-right:8px">${book.type}</span><span style="color:#333">${book.title}</span>`;
+                  li.appendChild(bookInfo);
+
+                  const delBookBtn = document.createElement('button');
+                  delBookBtn.textContent = '✕';
+                  delBookBtn.className = 'btn ghost';
+                  delBookBtn.style.cssText = 'padding:4px 8px;font-size:0.9rem;color:#d32f2f';
+                  delBookBtn.addEventListener('click', async () => {
+                    if (!confirm(`Remove "${book.title}"?`)) return;
+                    try {
+                      showLoader('Removing...');
+                      const resp = await fetch(`/api/admin/booklist/${encodeURIComponent(classItem.name)}/${encodeURIComponent(subject.name)}/${encodeURIComponent(book.title)}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token() } });
+                      hideLoader();
+                      if (resp.ok) { loadBooklist(); } else alert('Remove failed');
+                    } catch (e) { hideLoader(); alert('Remove failed'); }
+                  });
+                  li.appendChild(delBookBtn);
+                  booksList.appendChild(li);
+                }
+                subjectDiv.appendChild(booksList);
+              }
+
+              // Add book form
+              const addBookForm = document.createElement('form');
+              addBookForm.style.cssText = 'display:grid;grid-template-columns:1fr 2fr auto;gap:8px;align-items:end';
+              addBookForm.onsubmit = e => e.preventDefault();
+
+              const typeSelect = document.createElement('select');
+              typeSelect.className = 'input';
+              typeSelect.style.cssText = 'padding:6px 8px;font-size:0.9rem';
+              ['Complimentary', 'Supplementary', 'Grammar', 'Novel', 'Reference', 'Other'].forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t;
+                opt.textContent = t;
+                typeSelect.appendChild(opt);
+              });
+
+              const titleInput = document.createElement('input');
+              titleInput.type = 'text';
+              titleInput.placeholder = 'Book title...';
+              titleInput.className = 'input';
+              titleInput.style.cssText = 'padding:6px 8px;font-size:0.9rem';
+
+              const addBookBtn = document.createElement('button');
+              addBookBtn.type = 'button';
+              addBookBtn.textContent = '➕';
+              addBookBtn.className = 'btn';
+              addBookBtn.style.cssText = 'padding:6px 12px;font-size:0.9rem';
+              addBookBtn.addEventListener('click', async () => {
+                const bookType = typeSelect.value;
+                const bookTitle = titleInput.value.trim();
+                if (!bookTitle) { alert('Enter book title'); return; }
+                try {
+                  showLoader('Adding book...');
+                  const resp = await fetch(`/api/admin/booklist/${encodeURIComponent(classItem.name)}/${encodeURIComponent(subject.name)}`, {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ type: bookType, title: bookTitle })
+                  });
+                  hideLoader();
+                  if (resp.ok) { loadBooklist(); titleInput.value = ''; } else alert('Add failed');
+                } catch (e) { hideLoader(); alert('Add failed'); }
+              });
+
+              addBookForm.appendChild(typeSelect);
+              addBookForm.appendChild(titleInput);
+              addBookForm.appendChild(addBookBtn);
+              subjectDiv.appendChild(addBookForm);
+              subjectsList.appendChild(subjectDiv);
+            }
+            classDiv.appendChild(subjectsList);
+
+            // Add subject form
+            const addSubForm = document.createElement('form');
+            addSubForm.style.cssText = 'display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;border-top:1px solid #e5e7eb;padding-top:12px;margin-top:12px';
+            addSubForm.onsubmit = e => e.preventDefault();
+
+            const subInput = document.createElement('input');
+            subInput.type = 'text';
+            subInput.placeholder = 'e.g., English, Mathematics...';
+            subInput.className = 'input';
+            subInput.style.cssText = 'padding:6px 8px;font-size:0.9rem';
+
+            const addSubBtn = document.createElement('button');
+            addSubBtn.type = 'button';
+            addSubBtn.textContent = '➕ Subject';
+            addSubBtn.className = 'btn';
+            addSubBtn.style.cssText = 'padding:6px 12px;font-size:0.9rem;white-space:nowrap';
+            addSubBtn.addEventListener('click', async () => {
+              const subName = subInput.value.trim();
+              if (!subName) { alert('Enter subject name'); return; }
+              try {
+                showLoader('Adding subject...');
+                const resp = await fetch(`/api/admin/booklist/${encodeURIComponent(classItem.name)}`, {
+                  method: 'POST',
+                  headers: { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ subjectName: subName })
+                });
+                hideLoader();
+                if (resp.ok) { loadBooklist(); subInput.value = ''; } else alert('Add failed');
+              } catch (e) { hideLoader(); alert('Add failed'); }
+            });
+
+            addSubForm.appendChild(subInput);
+            addSubForm.appendChild(addSubBtn);
+            classDiv.appendChild(addSubForm);
+          }
+
+          classesContainer.appendChild(classDiv);
+        }
+      }
+
+      addClassBtn && addClassBtn.addEventListener('click', async () => {
+        const className = selectClassName.value;
+        const stream = selectStream.value;
+
+        if (!className) { alert('Select a class'); return; }
+        if ((className === 'Class 11' || className === 'Class 12') && !stream) { alert('Select a stream for this class'); return; }
+
+        try {
+          showLoader('Adding class...');
+          const payload = { className };
+          if (stream) payload.stream = stream;
+
+          const resp = await fetch('/api/admin/booklist', {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          hideLoader();
+          if (resp.ok) {
+            loadBooklist();
+            selectClassName.value = '';
+            selectStream.value = '';
+            streamSelectDiv.style.display = 'none';
+          } else alert('Add failed');
+        } catch (e) { hideLoader(); alert('Add failed'); }
+      });
+
+      loadBooklist();
+
+      // Fee Structure Management
+      const feeForm = document.getElementById('feeForm');
+      const feeStructureList = document.getElementById('feeStructureList');
+      const feeCancelBtn = document.getElementById('feeCancelBtn');
+
+      async function loadFeeStructures() {
+        try {
+          showLoader('Loading fee structures...');
+          const res = await fetch('/api/fee-structures');
+          if (!res.ok) { feeStructureList.innerHTML = '<p>Failed to load</p>'; hideLoader(); return; }
+          const structures = await res.json();
+          hideLoader();
+          renderFeeStructures(structures);
+        } catch (e) { console.error(e); feeStructureList.innerHTML = '<p>Error loading</p>'; hideLoader(); }
+      }
+
+      function renderFeeStructures(structures) {
+        feeStructureList.innerHTML = '';
+        if (!structures || structures.length === 0) {
+          feeStructureList.innerHTML = '<p style="color:#64748b">No fee structures yet. Add one below.</p>';
+          return;
+        }
+        for (const fee of structures) {
+          const card = document.createElement('div');
+          card.style.cssText = 'padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:8px';
+          card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h5 style="margin:0;color:var(--brand)">${fee.className}</h5>
+            <div style="display:flex;gap:6px">
+              <button class="btn small" onclick="editFeeStructure(${fee.id})">Edit</button>
+              <button class="btn small delete" onclick="deleteFeeStructure(${fee.id})">Delete</button>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:0.9rem">
+            <div><span style="color:#64748b">Tuition:</span> <strong>₹${fee.tuition}</strong></div>
+            <div><span style="color:#64748b">Development:</span> <strong>₹${fee.development || 0}</strong></div>
+            <div><span style="color:#64748b">Sports:</span> <strong>₹${fee.sports || 0}</strong></div>
+            <div><span style="color:#64748b">Transport:</span> <strong>₹${fee.transport || 0}</strong></div>
+            <div><span style="color:#64748b">Exam:</span> <strong>₹${fee.exam || 0}</strong></div>
+            <div><span style="color:#64748b">Annual:</span> <strong>₹${fee.annual || 0}</strong></div>
+          </div>
+        `;
+          feeStructureList.appendChild(card);
+        }
+      }
+
+      window.editFeeStructure = async function (id) {
+        try {
+          const res = await fetch(`/api/fee-structures/${id}`);
+          if (!res.ok) { alert('Failed to load'); return; }
+          const fee = await res.json();
+          document.getElementById('feeClassName').value = fee.className;
+          document.getElementById('feeTuition').value = fee.tuition;
+          document.getElementById('feeDevelopment').value = fee.development || 0;
+          document.getElementById('feeSports').value = fee.sports || 0;
+          document.getElementById('feeTransport').value = fee.transport || 0;
+          document.getElementById('feeExam').value = fee.exam || 0;
+          document.getElementById('feeAnnual').value = fee.annual || 0;
+          feeForm.dataset.id = id;
+          window.scrollTo(0, document.getElementById('feeStructure').offsetTop);
+        } catch (e) { alert('Error: ' + e.message); }
+      };
+
+      window.deleteFeeStructure = async function (id) {
+        if (!confirm('Delete this fee structure?')) return;
+        try {
+          showLoader('Deleting...');
+          const resp = await fetch(`/api/admin/fee-structures/${id}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': 'Bearer ' + token() }
+          });
+          hideLoader();
+          if (resp.ok) { loadFeeStructures(); } else alert('Delete failed');
+        } catch (e) { hideLoader(); alert('Error: ' + e.message); }
+      };
+
+      feeForm && feeForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const className = document.getElementById('feeClassName').value;
+        const tuition = document.getElementById('feeTuition').value;
+        if (!className || !tuition) { alert('Fill required fields'); return; }
+
+        const data = {
+          className,
+          tuition: parseInt(tuition),
+          development: parseInt(document.getElementById('feeDevelopment').value) || 0,
+          sports: parseInt(document.getElementById('feeSports').value) || 0,
+          transport: parseInt(document.getElementById('feeTransport').value) || 0,
+          exam: parseInt(document.getElementById('feeExam').value) || 0,
+          annual: parseInt(document.getElementById('feeAnnual').value) || 0
+        };
+
+        try {
+          showLoader('Saving...');
+          const id = feeForm.dataset.id;
+          const method = id ? 'PUT' : 'POST';
+          const url = id ? `/api/admin/fee-structures/${id}` : '/api/admin/fee-structures';
+          const resp = await fetch(url, {
+            method,
+            headers: { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          hideLoader();
+          if (resp.ok) {
+            alert('Saved successfully');
+            feeForm.reset();
+            delete feeForm.dataset.id;
+            loadFeeStructures();
+          } else { alert('Save failed'); }
+        } catch (e) { hideLoader(); alert('Error: ' + e.message); }
+      });
+
+      feeCancelBtn && feeCancelBtn.addEventListener('click', () => {
+        feeForm.reset();
+        delete feeForm.dataset.id;
+      });
+
+      // Admissions Management
+      let allAdmissions = [];
+
+      async function loadAdmissions() {
+        try {
+          showLoader('Loading admissions...');
+          const res = await fetch('/api/admin/admissions', {
+            headers: { 'Authorization': 'Bearer ' + token() }
+          });
+          if (!res.ok) { document.getElementById('admissionsList').innerHTML = '<p>Failed to load</p>'; hideLoader(); return; }
+          const data = await res.json();
+          allAdmissions = data.admissions || [];
+          hideLoader();
+          filterAdmissions();
+        } catch (e) { console.error(e); document.getElementById('admissionsList').innerHTML = '<p>Error loading</p>'; hideLoader(); }
+      }
+
+      window.filterAdmissions = function () {
+        const statusFilter = document.getElementById('admissionStatusFilter').value;
+        const classFilter = document.getElementById('admissionClassFilter').value;
+
+        const filtered = allAdmissions.filter(app => {
+          const matchStatus = !statusFilter || app.status === statusFilter;
+          const matchClass = !classFilter || app.applyingClass === classFilter;
+          return matchStatus && matchClass;
+        });
+
+        renderAdmissions(filtered);
+      };
+
+      function renderAdmissions(admissions) {
+        const list = document.getElementById('admissionsList');
+        if (!admissions || admissions.length === 0) {
+          list.innerHTML = '<p style="color:#64748b">No applications found.</p>';
+          return;
+        }
+
+        list.innerHTML = '';
+        for (const app of admissions) {
+          const card = document.createElement('div');
+          card.style.cssText = 'padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;display:flex;justify-content:space-between;align-items:center';
+
+          const statusColor = app.status === 'Approved' ? '#10b981' : app.status === 'Rejected' ? '#ef4444' : '#f59e0b';
+
+          card.innerHTML = `
+          <div style="flex:1">
+            <h5 style="margin:0 0 6px;color:var(--brand)">${app.studentName}</h5>
+            <p style="margin:0 0 4px;font-size:0.9rem;color:#64748b">Class: ${app.applyingClass}</p>
+            <p style="margin:0;font-size:0.9rem;color:#64748b">Parent: ${app.parentName}</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="background:${statusColor};color:#fff;padding:4px 10px;border-radius:12px;font-size:0.85rem;font-weight:600">${app.status}</span>
+            <button class="btn small" onclick="viewAdmissionDetails(${app.id})">View & Reply</button>
+          </div>
+        `;
+          list.appendChild(card);
+        }
+      }
+
+      window.viewAdmissionDetails = async function (id) {
+        const app = allAdmissions.find(a => a.id == id);
+        if (!app) { alert('Application not found'); return; }
+
+        const modal = document.getElementById('admissionModal');
+        const details = document.getElementById('admissionDetails');
+
+        const dateObj = new Date(app.timestamp);
+        const dateStr = dateObj.toLocaleDateString();
+
+        details.innerHTML = `
+        <div style="display:grid;gap:12px">
+          <div>
+            <strong style="color:var(--brand)">Student Name:</strong> ${app.studentName}
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div><strong style="color:var(--brand)">Date of Birth:</strong> ${app.dateOfBirth || 'N/A'}</div>
+            <div><strong style="color:var(--brand)">Gender:</strong> ${app.gender || 'N/A'}</div>
+          </div>
+          <div><strong style="color:var(--brand)">Applying for:</strong> ${app.applyingClass}</div>
+          <div style="border-top:1px solid #cbd5e1;padding-top:12px">
+            <strong style="color:var(--brand)">Parent/Guardian Details</strong>
+            <p style="margin:6px 0;font-size:0.95rem"><strong>Name:</strong> ${app.parentName}</p>
+            <p style="margin:6px 0;font-size:0.95rem"><strong>Email:</strong> ${app.parentEmail}</p>
+            <p style="margin:6px 0;font-size:0.95rem"><strong>Phone:</strong> ${app.parentPhone}</p>
+            <p style="margin:6px 0;font-size:0.95rem"><strong>Address:</strong> ${app.parentAddress}</p>
+          </div>
+          <div style="border-top:1px solid #cbd5e1;padding-top:12px">
+            <strong style="color:var(--brand)">Previous Education</strong>
+            <p style="margin:6px 0;font-size:0.95rem"><strong>School:</strong> ${app.previousSchool || 'N/A'}</p>
+            <p style="margin:6px 0;font-size:0.95rem"><strong>Last Year Marks:</strong> ${app.lastClassPercentage || 'N/A'}</p>
+          </div>
+          <div style="border-top:1px solid #cbd5e1;padding-top:12px">
+            <p style="margin:0;font-size:0.85rem;color:#64748b"><strong>Applied on:</strong> ${dateStr}</p>
+            <p style="margin:6px 0 0;font-size:0.85rem;color:#64748b"><strong>Current Status:</strong> ${app.status}</p>
+          </div>
+        </div>
+      `;
+
+        document.getElementById('admissionReplyStatus').value = app.status || '';
+        document.getElementById('admissionReplyMessage').value = '';
+        document.getElementById('admissionReplyForm').dataset.id = id;
+
+        modal.style.display = 'flex';
+      };
+
+      window.closeAdmissionModal = function () {
+        document.getElementById('admissionModal').style.display = 'none';
+      };
+
+      document.getElementById('admissionReplyForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = e.target.dataset.id;
+        const status = document.getElementById('admissionReplyStatus').value;
+        const message = document.getElementById('admissionReplyMessage').value;
+
+        if (!status) { alert('Please select a status'); return; }
+
+        try {
+          showLoader('Sending reply...');
+          const resp = await fetch(`/api/admin/admissions/${id}`, {
+            method: 'PATCH',
+            headers: {
+              'Authorization': 'Bearer ' + token(),
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ status, replyMessage: message })
+          });
+          hideLoader();
+
+          if (resp.ok) {
+            alert('Status updated and reply sent to parent email!');
+            closeAdmissionModal();
+            loadAdmissions();
+          } else {
+            alert('Failed to update. Please try again.');
+          }
+        } catch (e) {
+          hideLoader();
+          alert('Error: ' + e.message);
+        }
+      });
+
+      // Load booklist, fee structures, and admissions when admin logs in
+      const origShowAdminArea = showAdminArea;
+      showAdminArea = function (authed) {
+        origShowAdminArea(authed);
+        if (authed) {
+          if (document.getElementById('staff')) loadStaff();
+          if (document.getElementById('booklist')) loadBooklist();
+          if (document.getElementById('feeStructure')) loadFeeStructures();
+          if (document.getElementById('admissions')) loadAdmissions();
+        }
+      };
+
+      // STAFF MANAGEMENT
+      const staffForm = document.getElementById('staffForm');
+      const staffContainer = { authoritative: document.getElementById('authoritativeStaffContainer'), teaching: document.getElementById('teachingStaffContainer'), nonTeaching: document.getElementById('nonTeachingStaffContainer') };
+
+      function updateStaffForm() {
+        const category = document.getElementById('staffCategory').value;
+        document.getElementById('departmentRow').style.display = category === 'teaching' ? 'block' : 'none';
+        if (category !== 'teaching') document.getElementById('staffDepartment').value = '';
+      }
+
+      function resetStaffForm() {
+        staffForm.reset();
+        document.getElementById('staffCategory').value = '';
+        document.getElementById('departmentRow').style.display = 'none';
+        staffForm.dataset.editingId = '';
+      }
+
+      async function loadStaff() {
+        try {
+          const tokenVal = token();
+          const res = await fetch('/api/admin/staff', { headers: { 'Authorization': 'Bearer ' + tokenVal } });
+          if (!res.ok) return;
+          const staff = await res.json();
+          renderStaff(staff);
+        } catch (e) {
+          console.error('Failed to load staff:', e);
+        }
+      }
+
+      function renderStaff(staff) {
+        const authoritative = staff.filter(s => s.category === 'authoritative');
+        const teaching = staff.filter(s => s.category === 'teaching');
+        const nonTeaching = staff.filter(s => s.category === 'non-teaching');
+
+        // Render authoritative staff
+        staffContainer.authoritative.innerHTML = '';
+        if (authoritative.length > 0) {
+          const grid = document.createElement('div');
+          grid.style.display = 'grid';
+          grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(240px, 1fr))';
+          grid.style.gap = '12px';
+
+          authoritative.forEach(member => {
+            const card = createStaffCard(member);
+            grid.appendChild(card);
+          });
+
+          staffContainer.authoritative.appendChild(grid);
+        } else {
+          staffContainer.authoritative.innerHTML = '<p style="color:var(--muted)">No authoritative staff yet</p>';
+        }
+
+        // Group teaching staff by department
+        const byDept = {};
+        teaching.forEach(s => {
+          if (!byDept[s.department]) byDept[s.department] = [];
+          byDept[s.department].push(s);
+        });
+
+        // Render teaching staff
+        staffContainer.teaching.innerHTML = '';
+        Object.entries(byDept).sort().forEach(([dept, members]) => {
+          const deptDiv = document.createElement('div');
+          deptDiv.style.marginBottom = '16px';
+          deptDiv.innerHTML = `<h6 style="color:var(--brand);margin:0 0 8px;font-size:0.95rem">${dept}</h6>`;
+
+          const grid = document.createElement('div');
+          grid.style.display = 'grid';
+          grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(240px, 1fr))';
+          grid.style.gap = '12px';
+
+          members.forEach(member => {
+            const card = createStaffCard(member);
+            grid.appendChild(card);
+          });
+
+          deptDiv.appendChild(grid);
+          staffContainer.teaching.appendChild(deptDiv);
+        });
+
+        // Render non-teaching staff
+        staffContainer.nonTeaching.innerHTML = '';
+        if (nonTeaching.length > 0) {
+          const grid = document.createElement('div');
+          grid.style.display = 'grid';
+          grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(240px, 1fr))';
+          grid.style.gap = '12px';
+
+          nonTeaching.forEach(member => {
+            const card = createStaffCard(member);
+            grid.appendChild(card);
+          });
+
+          staffContainer.nonTeaching.appendChild(grid);
+        } else {
+          staffContainer.nonTeaching.innerHTML = '<p style="color:var(--muted)">No non-teaching staff yet</p>';
+        }
+      }
+
+      function createStaffCard(member) {
+        const card = document.createElement('div');
+        card.style.cssText = 'border:1px solid #e2e8f0;border-radius:8px;padding:12px;background:#f9fafb;display:flex;flex-direction:column;gap:8px;transition:all 0.3s ease;box-shadow:0 2px 4px rgba(0,0,0,0.08)';
+
+        const photoDiv = document.createElement('div');
+        photoDiv.style.cssText = 'width:100%;height:180px;background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);border-radius:6px;overflow:hidden;margin-bottom:4px;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:2rem';
+        if (member.photoUrl) {
+          const img = document.createElement('img');
+          img.src = member.photoUrl;
+          img.style.cssText = 'width:100%;height:100%;object-fit:cover';
+          photoDiv.appendChild(img);
+        } else {
+          photoDiv.textContent = member.name.charAt(0).toUpperCase();
+        }
+
+        const name = document.createElement('div');
+        name.style.cssText = 'font-weight:700;color:var(--dark);font-size:1rem;margin-bottom:2px';
+        name.textContent = member.name;
+
+        const position = document.createElement('div');
+        position.style.cssText = 'font-size:0.9rem;color:var(--brand);font-weight:600;margin-bottom:8px';
+        position.textContent = member.position;
+
+        const qualifications = document.createElement('div');
+        qualifications.style.cssText = 'font-size:0.85rem;color:var(--muted);margin:4px 0';
+        qualifications.innerHTML = `<strong>Qualifications:</strong> ${member.qualifications || 'N/A'}`;
+
+
+
+        const actions = document.createElement('div');
+        actions.style.cssText = 'display:flex;gap:6px;margin-top:12px;border-top:1px solid #cbd5e1;padding-top:8px';
+
+        const editBtn = document.createElement('button');
+        editBtn.className = 'btn small';
+        editBtn.textContent = 'Edit';
+        editBtn.addEventListener('click', () => editStaff(member));
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn small ghost';
+        delBtn.textContent = 'Delete';
+        delBtn.style.marginLeft = 'auto';
+        delBtn.addEventListener('click', () => deleteStaff(member.id));
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        card.appendChild(photoDiv);
+        card.appendChild(name);
+        card.appendChild(position);
+        card.appendChild(qualifications);
+        card.appendChild(actions);
+
+        return card;
+      }
+
+      async function editStaff(member) {
+        document.getElementById('staffName').value = member.name;
+        document.getElementById('staffCategory').value = member.category;
+        document.getElementById('staffPosition').value = member.position;
+        document.getElementById('staffQualifications').value = member.qualifications || '';
+        if (member.category === 'teaching') {
+          document.getElementById('departmentRow').style.display = 'block';
+          document.getElementById('staffDepartment').value = member.department || '';
+        }
+        staffForm.dataset.editingId = member.id;
+        staffForm.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      async function deleteStaff(id) {
+        if (!confirm('Are you sure you want to delete this staff member?')) return;
+        try {
+          const tokenVal = token();
+          const res = await fetch(`/api/admin/staff/${id}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + tokenVal } });
+          if (res.ok) {
+            loadStaff();
+          }
+        } catch (e) {
+          console.error('Failed to delete staff:', e);
+        }
+      }
+
+      staffForm && staffForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const tokenVal = token();
+        if (!tokenVal) return alert('You must login first');
+
+        const formData = new FormData(staffForm);
+        const editingId = staffForm.dataset.editingId;
+
+        try {
+          showLoader(editingId ? 'Updating staff...' : 'Adding staff...');
+          const url = editingId ? `/api/admin/staff/${editingId}` : '/api/admin/staff';
+          const method = editingId ? 'PUT' : 'POST';
+
+          const res = await fetch(url, {
+            method,
+            headers: { 'Authorization': 'Bearer ' + tokenVal },
+            body: formData
+          });
+
+          hideLoader();
+
+          if (res.ok) {
+            alert(editingId ? 'Staff member updated!' : 'Staff member added!');
+            resetStaffForm();
+            loadStaff();
+          } else {
+            alert('Failed to save staff member');
+          }
+        } catch (e) {
+          hideLoader();
+          alert('Error: ' + e.message);
+        }
+      });
+
+      // Mandatory Disclosure Management
+      const disclosuresContainer = document.getElementById('disclosuresContainer');
+      const disclosuresEmptyState = document.getElementById('disclosuresEmptyState');
+      const disclosureTitle = document.getElementById('disclosureTitle');
+      const disclosureDescription = document.getElementById('disclosureDescription');
+      const disclosureFile = document.getElementById('disclosureFile');
+      const addDisclosureBtn = document.getElementById('addDisclosureBtn');
+
+      async function loadMandatoryDisclosures() {
+        try {
+          showLoader('Loading disclosures...');
+          const tokenVal = token();
+          const res = await fetch('/api/admin/mandatory-disclosures', { headers: { 'Authorization': 'Bearer ' + tokenVal } });
+          if (!res.ok) { disclosuresContainer.innerHTML = '<p style="color:red">Failed to load disclosures</p>'; hideLoader(); return; }
+          const disclosures = await res.json();
+          hideLoader();
+          renderMandatoryDisclosures(disclosures);
+        } catch (e) { console.error(e); disclosuresContainer.innerHTML = '<p style="color:red">Error loading disclosures</p>'; hideLoader(); }
+      }
+
+      function renderMandatoryDisclosures(disclosures) {
+        disclosuresContainer.innerHTML = '';
+
+        if (!disclosures || disclosures.length === 0) {
+          disclosuresEmptyState.style.display = 'block';
+          return;
+        }
+        disclosuresEmptyState.style.display = 'none';
+
+        for (const disclosure of disclosures) {
+          const disclosureDiv = document.createElement('div');
+          disclosureDiv.style.cssText = 'border:1px solid #e5e7eb;border-radius:8px;padding:16px;background:#fafbfc';
+
+          const header = document.createElement('div');
+          header.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:12px';
+
+          const titleEl = document.createElement('div');
+          titleEl.style.cssText = 'flex:1';
+          titleEl.innerHTML = `<h5 style="margin:0 0 4px;color:var(--brand);font-size:1rem">${disclosure.title}</h5>`;
+          if (disclosure.description) {
+            titleEl.innerHTML += `<p style="margin:0;color:#666;font-size:0.9rem">${disclosure.description}</p>`;
+          }
+          header.appendChild(titleEl);
+
+          const delBtn = document.createElement('button');
+          delBtn.textContent = 'Delete';
+          delBtn.className = 'btn ghost';
+          delBtn.style.cssText = 'padding:6px 10px;font-size:0.9rem;color:#d32f2f';
+          delBtn.addEventListener('click', async () => {
+            if (!confirm(`Delete "${disclosure.title}"?`)) return;
+            try {
+              showLoader('Deleting...');
+              const resp = await fetch(`/api/admin/mandatory-disclosures/${disclosure.id}`, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token() } });
+              hideLoader();
+              if (resp.ok) { loadMandatoryDisclosures(); } else alert('Delete failed');
+            } catch (e) { hideLoader(); alert('Delete failed'); }
+          });
+          header.appendChild(delBtn);
+          disclosureDiv.appendChild(header);
+
+          if (disclosure.fileUrl) {
+            const fileLink = document.createElement('a');
+            fileLink.href = disclosure.fileUrl;
+            fileLink.target = '_blank';
+            fileLink.textContent = (disclosure.fileName || 'Download File');
+            fileLink.style.cssText = 'display:inline-block;padding:6px 12px;background:var(--brand);color:white;border-radius:4px;text-decoration:none;font-size:0.9rem;margin-top:10px';
+            disclosureDiv.appendChild(fileLink);
+          }
+
+          disclosuresContainer.appendChild(disclosureDiv);
+        }
+      }
+
+      addDisclosureBtn && addDisclosureBtn.addEventListener('click', async () => {
+        const title = disclosureTitle.value.trim();
+        const description = disclosureDescription.value.trim();
+        const file = disclosureFile.files[0];
+
+        if (!title) { alert('Enter a title'); return; }
+
+        try {
+          showLoader('Adding disclosure...');
+
+          let fileUrl = '';
+          if (file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            const uploadRes = await fetch('/api/upload-disclosure', {
+              method: 'POST',
+              headers: { 'Authorization': 'Bearer ' + token() },
+              body: formData
+            });
+            if (!uploadRes.ok) throw new Error('File upload failed');
+            const uploadData = await uploadRes.json();
+            fileUrl = uploadData.fileUrl;
+          }
+
+          const resp = await fetch('/api/admin/mandatory-disclosures', {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, description, fileUrl, fileName: file ? file.name : '' })
+          });
+
+          hideLoader();
+          if (resp.ok) {
+            loadMandatoryDisclosures();
+            disclosureTitle.value = '';
+            disclosureDescription.value = '';
+            disclosureFile.value = '';
+            document.getElementById('disclosureFileInfo').style.display = 'none';
+          } else {
+            alert('Add failed');
+          }
+        } catch (e) { hideLoader(); alert('Add failed: ' + e.message); }
+      });
+
+      // File input change listener to show file name
+      const disclosureFileInfo = document.getElementById('disclosureFileInfo');
+      const disclosureFileName = document.getElementById('disclosureFileName');
+
+      if (disclosureFile) {
+        disclosureFile.addEventListener('change', function () {
+          if (this.files.length > 0) {
+            disclosureFileName.textContent = this.files[0].name;
+            disclosureFileInfo.style.display = 'block';
+          } else {
+            disclosureFileInfo.style.display = 'none';
+          }
+        });
+      }
+
+      loadMandatoryDisclosures();
+    </script>
+
+</body>
+
+</html>

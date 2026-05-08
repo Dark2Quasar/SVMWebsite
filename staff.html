@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff - Saraswati Vidya Mandir</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/en/0/01/Vidyabharti.png"
+        alt="SVM logo" />
+    <style>
+        .staff-section {
+            margin-bottom: 40px;
+        }
+
+        .staff-section h3 {
+            color: var(--brand);
+            margin-bottom: 24px;
+            font-size: 1.5rem;
+            border-bottom: 3px solid var(--brand);
+            padding-bottom: 12px;
+        }
+
+        .department-section {
+            margin-bottom: 32px;
+        }
+
+        .department-section h4 {
+            color: var(--dark);
+            margin: 20px 0 16px;
+            font-size: 1.15rem;
+        }
+
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 28px;
+        }
+
+        .staff-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+        }
+
+        .staff-card:hover {
+            box-shadow: 0 16px 32px rgba(0, 62, 138, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .staff-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--brand) 0%, var(--accent) 100%);
+            z-index: 1;
+        }
+
+        .staff-photo {
+            width: 100%;
+            height: 260px;
+            background: linear-gradient(135deg, #d6b211 0%, #be500b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 4rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .staff-photo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .staff-card:hover .staff-photo::after {
+            opacity: 1;
+        }
+
+        .staff-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+            padding: 10px;
+        }
+
+        .staff-card:hover .staff-photo img {
+            transform: scale(1.08);
+        }
+
+        .staff-info {
+            padding: 24px;
+        }
+
+        .staff-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .staff-position {
+            font-size: 0.95rem;
+            color: var(--brand);
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .staff-detail {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin: 10px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.4;
+        }
+
+        .staff-detail strong {
+            color: var(--dark);
+            font-weight: 700;
+            min-width: 110px;
+            flex-shrink: 0;
+        }
+
+        .staff-detail span {
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .no-staff {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 1024px) {
+            .staff-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .staff-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+
+            .staff-card {
+                border-radius: 14px;
+            }
+
+            .staff-photo {
+                height: 240px;
+            }
+
+            .staff-name {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .staff-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .staff-photo {
+                height: 200px;
+            }
+
+            .staff-info {
+                padding: 16px;
+            }
+
+            .staff-name {
+                font-size: 1rem;
+            }
+
+            .staff-position {
+                font-size: 0.85rem;
+            }
+
+            .staff-detail {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .staff-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .staff-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .staff-photo {
+                height: 220px;
+            }
+
+            .staff-info {
+                padding: 18px;
+            }
+
+            .staff-name {
+                font-size: 1rem;
+            }
+
+            .staff-position {
+                font-size: 0.85rem;
+            }
+
+            .staff-detail {
+                font-size: 0.8rem;
+                margin: 8px 0;
+            }
+
+            .staff-section h3 {
+                font-size: 1.3rem;
+            }
+
+            .department-section h4 {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="social-links">
+            <p align="right" style="color: #FF8C42;">Our Social channels:</p>
+            <a href="https://www.facebook.com/@SvmSultanpur" title="facebook" target="_blank" rel="noopenr noreferrer" aria-label="Facebook">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 2h-3a6 6 0 0 0-6 6v3H7v4h2v8h4v-8h3l1-4h-4V8a2 2 0 0 1 2-2h3z"></path>
+                </svg>
+            </a>
+            <a href="https://www.youtube.com/@svmsultanpur1972" title="YouTube" target="_blank" aria-label="YouTube">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+                </svg>
+            </a>
+            <a href="https://www.instagram.com/slnsultanpur" title="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"></path>
+                    <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"></circle>
+                </svg>
+            </a>
+            <a href="mailto:slnsultanpur@gmail.com" title="Mail" aria-label="Email">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+            </a>
+        </div>
+        <div class="header-top">
+            <div class="brand">
+                <img src="https://upload.wikimedia.org/wikipedia/en/0/01/Vidyabharti.png" alt="SVM logo" />
+                <div>
+                    <h1>Saraswati Vidya Mandir</h1>
+                    <p class="tagline">Staff List</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="announcements.html">Announcements</a>
+                <a href="downloads.html">Downloads</a>
+                <div class="nav-dropdown">
+                    <a href="#">Our School</a>
+                    <div class="dropdown-menu">
+                        <a href="about-us.html" style="color:#FF8C42">About Us</a>
+                        <a href="contact.html" style="color:#FF8C42">Contact</a>
+                        <a href="staff.html" style="color:#FF8C42" class="active">Staff</a>
+                    </div>
+                </div>
+                <a href="booklist.html">Booklist</a>
+                <a href="admission.html">Admission</a>
+                <a href="fee.html">Fee Payment</a>
+                <a class="admin-link" href="admin.html">Admin Login</a>
+            </nav>
+            <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+        </div>
+    </header>
+    <div class="staff-header-banner">
+        <div class="hero" style="background: linear-gradient(135deg, #d6b211 0%, #be500b 100%); padding: 60px 20px;">
+            <div class="container" style="text-align: center;">
+                <h1 style="color: white; margin-bottom: 12px;">Our Staff</h1>
+                <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem;">Meet our dedicated team of educators and
+                    supportive staff</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="container" style="padding: 40px 20px;">
+        <!-- Authoritative Staff Section -->
+        <div class="staff-section" id="authoritativeSection" style="display:none">
+            <h3>Authoritative Staff</h3>
+            <div id="authoritativeStaffContent" class="loading">Loading authoritative staff...</div>
+        </div>
+
+        <!-- Teaching Staff Section -->
+        <div class="staff-section" id="teachingSection">
+            <h3>Teaching Staff</h3>
+            <div id="teachingStaffContent" class="loading">Loading teaching staff...</div>
+        </div>
+
+        <!-- Non-Teaching Staff Section -->
+        <div class="staff-section" id="nonTeachingSection" style="display:none">
+            <h3>Non-Teaching Staff</h3>
+            <div id="nonTeachingStaffContent" class="loading">Loading non-teaching staff...</div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h5>Reach Us</h5>
+                <p>Saraswati Vidya Mandir<br>Gyankunj Vivekanand Nagar, Sultanpur (U.P)</p>
+            </div>
+            <div>
+                <h5>Important Links</h5>
+                <ul>
+                    <li><a href="mandatory-disclosure.html">Mandatory Disclosure</a></li>
+                    <li><a href="#">IT Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Contact</h5>
+            </div>
+        </div>
+        <div class="social-links">
+            <p align="right" style="color: #FF8C42;">Our Social channels:</p>
+            <a href="https://www.facebook.com/@SvmSultanpur" title="facebook" target="_blank" rel="noopenr noreferrer" aria-label="Facebook">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 2h-3a6 6 0 0 0-6 6v3H7v4h2v8h4v-8h3l1-4h-4V8a2 2 0 0 1 2-2h3z"></path>
+                </svg>
+            </a>
+            <a href="https://www.youtube.com/@svmsultanpur1972" title="YouTube" target="_blank" aria-label="YouTube">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+                </svg>
+            </a>
+            <a href="https://www.instagram.com/slnsultanpur" title="instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"></path>
+                    <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"></circle>
+                </svg>
+            </a>
+            <a href="mailto:slnsultanpur@gmail.com" title="Mail" aria-label="Email">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+            </a>
+        </div>
+            <p>&copy; 2025 Saraswati Vidya Mandir. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        async function loadStaff() {
+            try {
+                const res = await fetch('/api/staff');
+                if (!res.ok) throw new Error('Failed to load staff');
+
+                const staff = await res.json();
+                renderStaff(staff);
+            } catch (e) {
+                console.error('Error loading staff:', e);
+                document.getElementById('teachingStaffContent').innerHTML = '<div class="no-staff">Unable to load staff information. Please try again later.</div>';
+            }
+        }
+
+        function renderStaff(staff) {
+            const authoritative = staff.filter(s => s.category === 'authoritative');
+            const teaching = staff.filter(s => s.category === 'teaching');
+            const nonTeaching = staff.filter(s => s.category === 'non-teaching');
+
+            // Render authoritative staff
+            if (authoritative.length > 0) {
+                document.getElementById('authoritativeSection').style.display = 'block';
+                const grid = document.createElement('div');
+                grid.className = 'staff-grid';
+
+                authoritative.forEach(member => {
+                    grid.appendChild(createStaffCard(member));
+                });
+
+                document.getElementById('authoritativeStaffContent').innerHTML = '';
+                document.getElementById('authoritativeStaffContent').appendChild(grid);
+            }
+
+            // Group teaching staff by department
+            const byDept = {};
+            teaching.forEach(s => {
+                if (!byDept[s.department]) byDept[s.department] = [];
+                byDept[s.department].push(s);
+            });
+
+            // Render teaching staff
+            const teachingContent = document.getElementById('teachingStaffContent');
+            if (Object.keys(byDept).length === 0) {
+                teachingContent.innerHTML = '<div class="no-staff">No teaching staff information available yet.</div>';
+            } else {
+                teachingContent.innerHTML = '';
+                Object.entries(byDept).sort().forEach(([dept, members]) => {
+                    const deptSection = document.createElement('div');
+                    deptSection.className = 'department-section';
+
+                    const deptTitle = document.createElement('h4');
+                    deptTitle.textContent = dept;
+                    deptSection.appendChild(deptTitle);
+
+                    const grid = document.createElement('div');
+                    grid.className = 'staff-grid';
+
+                    members.forEach(member => {
+                        grid.appendChild(createStaffCard(member));
+                    });
+
+                    deptSection.appendChild(grid);
+                    teachingContent.appendChild(deptSection);
+                });
+            }
+
+            // Render non-teaching staff
+            if (nonTeaching.length > 0) {
+                document.getElementById('nonTeachingSection').style.display = 'block';
+                const grid = document.createElement('div');
+                grid.className = 'staff-grid';
+
+                nonTeaching.forEach(member => {
+                    grid.appendChild(createStaffCard(member));
+                });
+
+                document.getElementById('nonTeachingStaffContent').innerHTML = '';
+                document.getElementById('nonTeachingStaffContent').appendChild(grid);
+            }
+        }
+
+        function createStaffCard(member) {
+            const card = document.createElement('div');
+            card.className = 'staff-card';
+
+            const photoDiv = document.createElement('div');
+            photoDiv.className = 'staff-photo';
+
+            if (member.photoUrl) {
+                const img = document.createElement('img');
+                img.src = member.photoUrl;
+                img.alt = member.name;
+                photoDiv.appendChild(img);
+            } else {
+                photoDiv.textContent = member.name.charAt(0).toUpperCase();
+            }
+
+            const info = document.createElement('div');
+            info.className = 'staff-info';
+
+            const name = document.createElement('div');
+            name.className = 'staff-name';
+            name.textContent = member.name;
+
+            const position = document.createElement('div');
+            position.className = 'staff-position';
+            position.textContent = member.position;
+
+            const details = document.createElement('div');
+            details.style.marginTop = '12px';
+
+            if (member.qualifications) {
+                const qual = document.createElement('div');
+                qual.className = 'staff-detail';
+                qual.innerHTML = `<strong>Qualifications:</strong><span>${member.qualifications}</span>`;
+                details.appendChild(qual);
+            }
+
+            info.appendChild(name);
+            info.appendChild(position);
+            info.appendChild(details);
+
+            card.appendChild(photoDiv);
+            card.appendChild(info);
+
+            return card;
+        }
+
+        // Load staff on page load
+        window.addEventListener('DOMContentLoaded', loadStaff);
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

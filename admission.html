@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admission Portal - SVM</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/en/0/01/Vidyabharti.png" />
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand">
+      <img src="https://upload.wikimedia.org/wikipedia/en/0/01/Vidyabharti.png" alt="SVM logo" />
+      <div>
+        <h1>Saraswati Vidya Mandir</h1>
+        <p class="tagline">Admission Portal</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="announcements.html">Announcements</a>
+      <a href="downloads.html">Downloads</a>
+      <div class="nav-dropdown">
+        <a href="#">Our School</a>
+        <div class="dropdown-menu">
+          <a href="about-us.html" style="color:#FF8C42">About Us</a>
+          <a href="contact.html" style="color:#FF8C42">Contact</a>
+          <a href="staff.html" style="color:#FF8C42">Staff</a>
+        </div>
+      </div>
+      <a href="booklist.html">Booklist</a>
+      <a href="admission.html">Admission</a>
+      <a href="fee.html">Fee Payment</a>
+      <a class="admin-link" href="admin.html">Admin Login</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+    <div class="social-links">
+      <p align="right" style="color: #FF8C42;">Our Social channels:</p>
+      <a href="https://www.facebook.com/@SvmSultanpur" title="facebook" target="_blank" rel="noopenr noreferrer"
+        aria-label="Facebook">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a6 6 0 0 0-6 6v3H7v4h2v8h4v-8h3l1-4h-4V8a2 2 0 0 1 2-2h3z"></path>
+        </svg>
+      </a>
+      <a href="https://www.youtube.com/@svmsultanpur1972" title="YouTube" target="_blank" aria-label="YouTube">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+        </svg>
+      </a>
+      <a href="https://www.instagram.com/slnsultanpur" title="instagram" target="_blank" rel="noopener noreferrer"
+        aria-label="Instagram">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/>
+          <circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
+        </svg>
+      </a>
+      <a href="mailto:slnsultanpur@gmail.com" title="Mail" aria-label="Email">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+      </a>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="content">
+      <section class="card portal-card">
+        <h2>Online Admission Portal</h2>
+        <p style="color:var(--muted);margin-bottom:20px">Fill the form below to apply for admission to Saraswati Vidya
+          Mandir</p>
+
+        <div class="portal-grid">
+          <!-- Left: Form -->
+          <div class="portal-form-section">
+            <h3>Application Form</h3>
+            <form id="admissionForm" class="portal-form">
+              <!-- Student Information -->
+              <fieldset class="form-fieldset">
+                <legend>Student Information</legend>
+                <div class="form-row">
+                  <label for="studentName">Full Name *</label>
+                  <input id="studentName" type="text" name="studentName" required class="input" />
+                </div>
+                <div class="form-row">
+                  <label for="dateOfBirth">Date of Birth *</label>
+                  <input id="dateOfBirth" type="date" name="dateOfBirth" required class="input" />
+                </div>
+                <div class="form-row">
+                  <label for="gender">Gender *</label>
+                  <select id="gender" name="gender" required class="input">
+                    <option value="">-- Select --</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="applyingClass">Applying for Class *</label>
+                  <select id="applyingClass" name="applyingClass" required class="input">
+                    <option value="">-- Select Class --</option>
+                    <option value="Class 6">Class 6</option>
+                    <option value="Class 7">Class 7</option>
+                    <option value="Class 8">Class 8</option>
+                    <option value="Class 9">Class 9</option>
+                    <option value="Class 10">Class 10</option>
+                    <option value="Class 11">Class 11</option>
+                    <option value="Class 12">Class 12</option>
+                  </select>
+                </div>
+              </fieldset>
+
+              <!-- Parent Information -->
+              <fieldset class="form-fieldset">
+                <legend>Parent/Guardian Information</legend>
+                <div class="form-row">
+                  <label for="parentName">Parent/Guardian Name *</label>
+                  <input id="parentName" type="text" name="parentName" required class="input" />
+                </div>
+                <div class="form-row">
+                  <label for="parentEmail">Email Address *</label>
+                  <input id="parentEmail" type="email" name="parentEmail" required class="input" />
+                </div>
+                <div class="form-row">
+                  <label for="parentPhone">Phone Number *</label>
+                  <input id="parentPhone" type="tel" name="parentPhone" required class="input" />
+                </div>
+                <div class="form-row">
+                  <label for="parentAddress">Address *</label>
+                  <textarea id="parentAddress" name="parentAddress" required class="input" rows="3"></textarea>
+                </div>
+              </fieldset>
+
+              <!-- Previous School -->
+              <fieldset class="form-fieldset">
+                <legend>Previous Education</legend>
+                <div class="form-row">
+                  <label for="previousSchool">Previous School Name</label>
+                  <input id="previousSchool" type="text" name="previousSchool" class="input" />
+                </div>
+                <div class="form-row">
+                  <label for="lastClassPercentage">Last Year Percentage/Marks</label>
+                  <input id="lastClassPercentage" type="text" name="lastClassPercentage" class="input" />
+                </div>
+              </fieldset>
+
+              <div class="form-actions">
+                <button type="submit" class="btn">Submit Application</button>
+                <button type="reset" class="btn ghost">Clear Form</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Information -->
+          <div class="portal-info-section">
+            <div class="info-card">
+              <h4>📌 Admission Criteria</h4>
+              <ul>
+                <li>Age-appropriate for the applying class</li>
+                <li>Written entrance test (if applicable)</li>
+                <li>Interview with parents</li>
+                <li>Transfer certificate from previous school</li>
+                <li>Birth certificate copy</li>
+              </ul>
+            </div>
+
+            <div class="info-card">
+              <h4>Important Dates</h4>
+              <ul>
+                <li><strong>Application Deadline:</strong> 31st May</li>
+                <li><strong>Entrance Test:</strong> 5th - 10th June</li>
+                <li><strong>Results:</strong> 20th June</li>
+                <li><strong>Admission Confirmation:</strong> 25th June</li>
+              </ul>
+            </div>
+
+            <div class="info-card">
+              <h4>❓ Frequently Asked Questions</h4>
+              <details>
+                <summary>When are admissions open?</summary>
+                <p>Admissions open in April every year. Applications are accepted until 31st May.</p>
+              </details>
+              <details>
+                <summary>Is there an entrance exam?</summary>
+                <p>Yes, for Class 6 and above. Class 6 aspirants take an assessment test.</p>
+              </details>
+              <details>
+                <summary>What is the admission fee?</summary>
+                <p>Please visit the fee payment portal or contact the office for current fee structure.</p>
+              </details>
+            </div>
+
+            <div class="contact-card">
+              <h4>📞 Contact Admissions Office</h4>
+              <p><strong>Phone:</strong> +91 12345 67890</p>
+              <p><strong>Email:</strong> <a href="mailto:slnsultanpur@gmail.com"
+                  style="color: azure;">slnsultanpur@gmail.com</a></p>
+              <p><strong>Office Hours:</strong> Mon-Fri 10:00 AM - 4:00 PM</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h5>Reach Us</h5>
+        <p>Saraswati Vidya Mandir<br>Gyankunj Vivekanand Nagar, Sultanpur (U.P)</p>
+      </div>
+      <div>
+        <h5>Important Links</h5>
+        <ul>
+          <li><a href="mandatory-disclosure.html">Mandatory Disclosure</a></li>
+          <li><a href="#">IT Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p><a href="mailto:slnsultanpur@gmail.com">Mail Us</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script>
+    document.getElementById('admissionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+
+      try {
+        showLoader('Submitting application...');
+        const res = await fetch('/api/admission', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        hideLoader();
+
+        if (res.ok) {
+          alert('Application submitted successfully! We will contact you soon.');
+          e.target.reset();
+        } else {
+          alert('Error submitting application. Please try again.');
+        }
+      } catch (err) {
+        hideLoader();
+        alert('Error: ' + err.message);
+      }
+    });
+  </script>
+</body>
+
+</html>
